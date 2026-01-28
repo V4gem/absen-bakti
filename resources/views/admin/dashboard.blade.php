@@ -1,0 +1,176 @@
+@extends('admin.layouts.app')
+
+@section('title', 'Dashboard')
+
+@section('content')
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        <div class="stat-card animate-fade-in delay-1">
+            <div class="stat-icon primary">
+                <i data-lucide="users"></i>
+            </div>
+            <div class="stat-value">{{ $stats['total_interns'] }}</div>
+            <div class="stat-label">Total Internship</div>
+        </div>
+
+        <div class="stat-card animate-fade-in delay-2">
+            <div class="stat-icon secondary">
+                <i data-lucide="user-check"></i>
+            </div>
+            <div class="stat-value">{{ $stats['active_interns'] }}</div>
+            <div class="stat-label">Magang Aktif</div>
+        </div>
+
+        <div class="stat-card animate-fade-in delay-3">
+            <div class="stat-icon warning">
+                <i data-lucide="palm-tree"></i>
+            </div>
+            <div class="stat-value">{{ $stats['finished_interns'] }}</div>
+            <div class="stat-label">Sudah Selesai</div>
+        </div>
+
+        <div class="stat-card animate-fade-in delay-4">
+            <div class="stat-icon danger">
+                <i data-lucide="user-x"></i>
+            </div>
+            <div class="stat-value">{{ $stats['inactive_interns'] }}</div>
+            <div class="stat-label">Non-Aktif</div>
+        </div>
+    </div>
+
+    <!-- Today's Attendance Summary -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px;">
+        <div class="card animate-fade-in">
+            <div class="card-header">
+                <h3 class="card-title">Kehadiran Hari Ini</h3>
+                <span style="font-size: 14px; color: var(--text-secondary);">{{ now()->format('d F Y') }}</span>
+            </div>
+            <div class="card-body">
+                <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; text-align: center;">
+                    <div>
+                        <div style="font-size: 28px; font-weight: 800; color: var(--success);">
+                            {{ $todayAttendance['hadir'] }}
+                        </div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">Hadir</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 28px; font-weight: 800; color: var(--accent);">
+                            {{ $todayAttendance['terlambat'] }}
+                        </div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">Terlambat</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 28px; font-weight: 800; color: var(--info);">{{ $todayAttendance['izin'] }}
+                        </div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">Izin</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 28px; font-weight: 800; color: #8B5CF6;">{{ $todayAttendance['sakit'] }}
+                        </div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">Sakit</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 28px; font-weight: 800; color: var(--danger);">
+                            {{ $todayAttendance['alpha'] }}
+                        </div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">Alpha</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card animate-fade-in">
+            <div class="card-header">
+                <h3 class="card-title">Statistik Mingguan</h3>
+            </div>
+            <div class="card-body">
+                <div class="chart-container" style="height: 180px;">
+                    @foreach($weeklyData as $day)
+                        <div class="chart-bar-group">
+                            <div class="chart-bars" style="height: 140px;">
+                                <div class="chart-bar hadir"
+                                    style="height: {{ max(($day['hadir'] / max($stats['active_interns'], 1)) * 100, 5) }}%;">
+                                </div>
+                                <div class="chart-bar terlambat"
+                                    style="height: {{ max(($day['terlambat'] / max($stats['active_interns'], 1)) * 100, 5) }}%;">
+                                </div>
+                            </div>
+                            <span class="chart-label">{{ $day['date'] }}</span>
+                        </div>
+                    @endforeach
+                </div>
+                <div style="display: flex; justify-content: center; gap: 24px; margin-top: 16px;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="width: 12px; height: 12px; background: var(--primary); border-radius: 3px;"></div>
+                        <span style="font-size: 12px; color: var(--text-secondary);">Hadir</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="width: 12px; height: 12px; background: var(--accent); border-radius: 3px;"></div>
+                        <span style="font-size: 12px; color: var(--text-secondary);">Terlambat</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Attendance -->
+    <div class="card animate-fade-in">
+        <div class="card-header">
+            <h3 class="card-title">Aktivitas Absensi Terbaru</h3>
+            <a href="{{ route('admin.attendance.index') }}" class="btn btn-outline btn-sm">
+                Lihat Semua
+                <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+            </a>
+        </div>
+        <div class="card-body" style="padding: 0;">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Jabatan</th>
+                            <th>Tipe</th>
+                            <th>Status</th>
+                            <th>Waktu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($recentAttendances as $attendance)
+                            <tr>
+                                <td style="font-weight: 500;">{{ $attendance->user->display_name }}</td>
+                                <td>{{ $attendance->user->intern->divisi ?? '-' }}</td>
+                                <td>
+                                    <span class="badge {{ $attendance->type === 'masuk' ? 'badge-info' : 'badge-secondary' }}">
+                                        {{ $attendance->type === 'masuk' ? 'Masuk' : 'Pulang' }}
+                                    </span>
+                                </td>
+                                <td>
+                                    @if($attendance->status === 'hadir')
+                                        <span class="badge badge-success">Hadir</span>
+                                    @elseif($attendance->status === 'terlambat')
+                                        <span class="badge badge-warning">Terlambat</span>
+                                    @else
+                                        <span class="badge badge-danger">{{ ucfirst($attendance->status) }}</span>
+                                    @endif
+                                </td>
+                                <td style="color: var(--text-secondary);">{{ $attendance->checked_at->format('H:i:s') }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: var(--text-secondary); padding: 40px;">
+                                    Belum ada data absensi hari ini
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@push('scripts')
+    <script>
+        lucide.createIcons();
+    </script>
+@endpush
