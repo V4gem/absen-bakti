@@ -21,12 +21,8 @@ class ScanController extends Controller
         ]);
 
         // Check if today is a holiday
-        if ($holiday = \App\Models\Holiday::isHoliday(now())) {
-            return response()->json([
-                'success' => false,
-                'message' => "Ini adalah hari libur ({$holiday->name}), silakan cek tanggal perusahaan atau hubungi administrator.",
-            ], 400);
-        }
+        $holiday = \App\Models\Holiday::isHoliday(now());
+        $isHoliday = $holiday !== null;
 
         $qrCode = QrCode::where('token', $validated['token'])->first();
 
@@ -57,11 +53,36 @@ class ScanController extends Controller
         // Get attendance settings
         $setting = AttendanceSetting::getActive();
 
-        // Determine status
-        $status = 'hadir';
-        if ($setting && $qrCode->type === 'masuk') {
-            if ($setting->isLate()) {
-                $status = 'terlambat';
+        // On holidays: allow attendance anytime, never mark as late (special assignment mode)
+        // On normal days: check time restrictions and late status
+        if ($isHoliday) {
+            // Holiday: no time restrictions, always "hadir" (not late)
+            $status = 'hadir';
+        } else {
+            // Normal day: check time restrictions
+            if ($setting && $qrCode->type === 'masuk') {
+                // Check if within check-in time
+                if (!$setting->isCheckInTime()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Belum waktunya absen masuk. Jam absen masuk: ' .
+                            substr($setting->check_in_start, 0, 5) . ' - ' .
+                            substr($setting->check_in_end, 0, 5),
+                    ], 400);
+                }
+                $status = $setting->isLate() ? 'terlambat' : 'hadir';
+            } elseif ($setting && $qrCode->type === 'pulang') {
+                // Check if within check-out time
+                if (!$setting->isCheckOutTime()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Belum waktunya absen pulang. Jam absen pulang mulai: ' .
+                            substr($setting->check_out_start, 0, 5),
+                    ], 400);
+                }
+                $status = 'hadir';
+            } else {
+                $status = 'hadir';
             }
         }
 
@@ -96,16 +117,23 @@ class ScanController extends Controller
             ];
         }
 
+        $responseData = [
+            'type' => $qrCode->type === 'masuk' ? 'Masuk' : 'Pulang',
+            'status' => ucfirst($status),
+            'time' => now()->format('H:i:s'),
+            'date' => now()->format('d F Y'),
+            'user' => $userInfo,
+        ];
+
+        // Add holiday note if applicable
+        if ($isHoliday) {
+            $responseData['note'] = 'Absensi di hari libur (' . $holiday->name . ')';
+        }
+
         return response()->json([
             'success' => true,
             'message' => 'Absensi berhasil dicatat!',
-            'data' => [
-                'type' => $qrCode->type === 'masuk' ? 'Masuk' : 'Pulang',
-                'status' => ucfirst($status),
-                'time' => now()->format('H:i:s'),
-                'date' => now()->format('d F Y'),
-                'user' => $userInfo,
-            ],
+            'data' => $responseData,
         ]);
     }
 

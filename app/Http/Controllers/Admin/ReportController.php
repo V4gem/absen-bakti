@@ -110,6 +110,9 @@ class ReportController extends Controller
 
         $dateCarbon = Carbon::parse($date);
 
+        // Check if selected date is a holiday
+        $holiday = Holiday::isHoliday($date);
+
         switch ($reportType) {
             case 'daily':
                 $startDate = $dateCarbon->copy()->startOfDay();
@@ -170,6 +173,6 @@ class ReportController extends Controller
             )->count(),
         ];
 
-        return view('admin.reports.print', compact('interns', 'reportType', 'periodLabel', 'summary', 'divisi'));
+        return view('admin.reports.print', compact('interns', 'reportType', 'periodLabel', 'summary', 'divisi', 'holiday'));
     }
 }

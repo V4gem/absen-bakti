@@ -63,6 +63,20 @@
                 </button>
             </form>
 
+            <!-- Holiday Notice -->
+            @if($holiday && $filter === 'daily')
+                <div
+                    style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 16px 20px; border-radius: 12px; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; border-left: 4px solid #f59e0b;">
+                    <i data-lucide="calendar-off" style="width: 24px; height: 24px; color: #b45309;"></i>
+                    <div>
+                        <strong style="color: #92400e;">Hari Libur: {{ $holiday->name }}</strong>
+                        <p style="margin: 4px 0 0; font-size: 13px; color: #a16207;">
+                            {{ $holiday->type_label }} - Absensi yang tercatat di bawah ini adalah tugas khusus/mendadak.
+                        </p>
+                    </div>
+                </div>
+            @endif
+
             <div class="table-container">
                 <table>
                     <thead>
@@ -105,8 +119,21 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" style="text-align: center; color: var(--text-secondary); padding: 40px;">
-                                    Tidak ada data kehadiran
+                                <td colspan="6" style="text-align: center; padding: 40px;">
+                                    @if($holiday && $filter === 'daily')
+                                        <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+                                            <i data-lucide="palm-tree" style="width: 48px; height: 48px; color: #10b981;"></i>
+                                            <div>
+                                                <strong style="color: var(--text-primary); font-size: 16px;">Hari Libur:
+                                                    {{ $holiday->name }}</strong>
+                                                <p style="margin: 4px 0 0; color: var(--text-secondary); font-size: 13px;">
+                                                    Tidak ada kehadiran yang dicatat pada {{ $holiday->type_label }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    @else
+                                        <span style="color: var(--text-secondary);">Tidak ada data kehadiran</span>
+                                    @endif
                                 </td>
                             </tr>
                         @endforelse

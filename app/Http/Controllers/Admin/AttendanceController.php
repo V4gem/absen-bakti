@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Attendance;
 use App\Models\Intern;
+use App\Models\Holiday;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 
@@ -17,6 +18,9 @@ class AttendanceController extends Controller
         // Date filter
         $filter = $request->get('filter', 'daily');
         $date = $request->get('date', today()->format('Y-m-d'));
+
+        // Check if the selected date is a holiday
+        $holiday = Holiday::isHoliday($date);
 
         switch ($filter) {
             case 'daily':
@@ -59,6 +63,6 @@ class AttendanceController extends Controller
             ->filter()
             ->values();
 
-        return view('admin.attendance.index', compact('attendances', 'divisiList', 'filter', 'date'));
+        return view('admin.attendance.index', compact('attendances', 'divisiList', 'filter', 'date', 'holiday'));
     }
 }

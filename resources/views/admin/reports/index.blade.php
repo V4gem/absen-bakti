@@ -147,6 +147,10 @@
                                         <span class="badge badge-success">Hadir</span>
                                     @elseif($intern->attendance_summary['izin'] > 0 || $intern->attendance_summary['sakit'] > 0)
                                         <span class="badge badge-info">Izin/Sakit</span>
+                                    @elseif($holiday && $reportType === 'daily')
+                                        <span class="badge" style="background: #FEF3C7; color: #92400E;">
+                                            Libur: {{ $holiday->name }}
+                                        </span>
                                     @else
                                         <span class="badge badge-danger">Alpha</span>
                                     @endif

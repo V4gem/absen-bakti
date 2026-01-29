@@ -175,6 +175,11 @@
         @if($divisi)
             <p>Divisi: {{ $divisi }}</p>
         @endif
+        @if($holiday && $reportType === 'daily')
+            <p style="margin-top: 10px; padding: 8px; background: #FEF3C7; color: #92400E; border-radius: 4px;">
+                <strong>HARI LIBUR: {{ $holiday->name }}</strong>
+            </p>
+        @endif
     </div>
 
     <div class="summary">
@@ -200,7 +205,7 @@
         </div>
         <div class="summary-item">
             <div class="value" style="color: #EF4444;">{{ $summary['alpha'] }}</div>
-            <div class="label">Alpha</div>
+            <div class="label">{{ ($holiday && $reportType === 'daily') ? 'Libur' : 'Alpha' }}</div>
         </div>
     </div>
 
@@ -236,7 +241,11 @@
                                 style="background: #E9D5FF; color: #7C3AED;">{{ $intern->attendance_summary['sakit'] }}
                                 Sakit</span>
                         @elseif($intern->attendance_summary['hadir'] == 0 && $intern->attendance_summary['terlambat'] == 0 && $intern->attendance_summary['izin'] == 0 && $intern->attendance_summary['sakit'] == 0)
-                            <span class="badge badge-danger">Alpha</span>
+                            @if($holiday && $reportType === 'daily')
+                                <span class="badge badge-warning">Libur</span>
+                            @else
+                                <span class="badge badge-danger">Alpha</span>
+                            @endif
                         @else
                             -
                         @endif
