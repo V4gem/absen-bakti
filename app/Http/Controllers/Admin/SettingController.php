@@ -32,7 +32,6 @@ class SettingController extends Controller
             'check_in_start' => 'required|date_format:H:i',
             'check_in_end' => 'required|date_format:H:i|after:check_in_start',
             'check_out_start' => 'required|date_format:H:i',
-            'check_out_end' => 'required|date_format:H:i|after:check_out_start',
             'late_tolerance_minutes' => 'required|integer|min:0|max:180',
         ]);
 
@@ -44,12 +43,15 @@ class SettingController extends Controller
 
         $setting = AttendanceSetting::first();
 
+        // check_out_end is always set to 23:59:59 (midnight) to accommodate overtime
+        $checkOutEnd = '23:59:59';
+
         if ($setting) {
             $setting->update([
                 'check_in_start' => $validated['check_in_start'] . ':00',
                 'check_in_end' => $validated['check_in_end'] . ':00',
                 'check_out_start' => $validated['check_out_start'] . ':00',
-                'check_out_end' => $validated['check_out_end'] . ':00',
+                'check_out_end' => $checkOutEnd,
                 'late_tolerance' => $lateTolerance,
             ]);
         } else {
@@ -57,7 +59,7 @@ class SettingController extends Controller
                 'check_in_start' => $validated['check_in_start'] . ':00',
                 'check_in_end' => $validated['check_in_end'] . ':00',
                 'check_out_start' => $validated['check_out_start'] . ':00',
-                'check_out_end' => $validated['check_out_end'] . ':00',
+                'check_out_end' => $checkOutEnd,
                 'late_tolerance' => $lateTolerance,
                 'is_active' => true,
             ]);

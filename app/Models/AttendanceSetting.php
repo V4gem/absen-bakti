@@ -33,7 +33,9 @@ class AttendanceSetting extends Model
     public function isCheckOutTime(): bool
     {
         $now = now()->format('H:i:s');
-        return $now >= $this->check_out_start && $now <= $this->check_out_end;
+        // Checkout allowed from check_out_start until midnight (23:59:59)
+        // This accommodates overtime/lembur scenarios
+        return $now >= $this->check_out_start;
     }
 
     public function isLate(): bool

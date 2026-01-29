@@ -44,17 +44,17 @@
                     Jam Pulang
                 </h4>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;">
-                    <div class="form-group">
-                        <label class="form-label">Mulai</label>
+                <div style="margin-bottom: 24px;">
+                    <div class="form-group" style="max-width: 200px;">
+                        <label class="form-label">Mulai Jam Pulang</label>
                         <input type="time" name="check_out_start" class="form-control"
                             value="{{ old('check_out_start', substr($setting->check_out_start, 0, 5)) }}" required>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label">Selesai</label>
-                        <input type="time" name="check_out_end" class="form-control"
-                            value="{{ old('check_out_end', substr($setting->check_out_end, 0, 5)) }}" required>
-                    </div>
+                    <small style="color: var(--text-secondary); display: block; margin-top: 8px;">
+                        <i data-lucide="info"
+                            style="width: 14px; height: 14px; display: inline-block; vertical-align: middle;"></i>
+                        Absen pulang bisa dilakukan mulai jam ini sampai tengah malam (00:00) untuk mengakomodasi lembur.
+                    </small>
                 </div>
 
                 <h4 style="margin-bottom: 16px; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
