@@ -920,6 +920,11 @@
                     <i data-lucide="layout-dashboard"></i>
                     Dashboard
                 </a>
+                <a href="{{ route('admin.scan') }}"
+                    class="nav-item {{ request()->routeIs('admin.scan*') ? 'active' : '' }}">
+                    <i data-lucide="scan"></i>
+                    Scan QR
+                </a>
                 <a href="{{ route('admin.attendance.index') }}"
                     class="nav-item {{ request()->routeIs('admin.attendance.*') ? 'active' : '' }}">
                     <i data-lucide="scan-line"></i>

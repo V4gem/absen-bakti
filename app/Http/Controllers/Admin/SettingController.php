@@ -15,11 +15,15 @@ class SettingController extends Controller
             'check_in_end' => '07:30:00',
             'check_out_start' => '14:00:00',
             'check_out_end' => '16:00:00',
-            'late_tolerance' => '00:15:00',
+            'late_tolerance' => '00:30:00',
             'is_active' => true,
         ]);
 
-        return view('admin.settings.index', compact('setting'));
+        // Convert late_tolerance (HH:MM:SS) to total minutes for the view
+        $toleranceParts = explode(':', $setting->late_tolerance);
+        $toleranceMinutes = ((int)($toleranceParts[0] ?? 0) * 60) + (int)($toleranceParts[1] ?? 0);
+
+        return view('admin.settings.index', compact('setting', 'toleranceMinutes'));
     }
 
     public function update(Request $request)
@@ -29,8 +33,14 @@ class SettingController extends Controller
             'check_in_end' => 'required|date_format:H:i|after:check_in_start',
             'check_out_start' => 'required|date_format:H:i',
             'check_out_end' => 'required|date_format:H:i|after:check_out_start',
-            'late_tolerance' => 'required|date_format:H:i',
+            'late_tolerance_minutes' => 'required|integer|min:0|max:180',
         ]);
+
+        // Convert minutes to HH:MM:SS format
+        $minutes = (int) $validated['late_tolerance_minutes'];
+        $hours = floor($minutes / 60);
+        $mins = $minutes % 60;
+        $lateTolerance = sprintf('%02d:%02d:00', $hours, $mins);
 
         $setting = AttendanceSetting::first();
 
@@ -40,7 +50,7 @@ class SettingController extends Controller
                 'check_in_end' => $validated['check_in_end'] . ':00',
                 'check_out_start' => $validated['check_out_start'] . ':00',
                 'check_out_end' => $validated['check_out_end'] . ':00',
-                'late_tolerance' => $validated['late_tolerance'] . ':00',
+                'late_tolerance' => $lateTolerance,
             ]);
         } else {
             AttendanceSetting::create([
@@ -48,7 +58,7 @@ class SettingController extends Controller
                 'check_in_end' => $validated['check_in_end'] . ':00',
                 'check_out_start' => $validated['check_out_start'] . ':00',
                 'check_out_end' => $validated['check_out_end'] . ':00',
-                'late_tolerance' => $validated['late_tolerance'] . ':00',
+                'late_tolerance' => $lateTolerance,
                 'is_active' => true,
             ]);
         }

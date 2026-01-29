@@ -20,7 +20,8 @@ Route::get('/', function () {
         if ($user->isAdmin()) {
             return redirect()->route('admin.dashboard');
         }
-        return redirect()->route('attendance.scan');
+        // User/Intern redirect to generate page (scan moved to admin)
+        return redirect()->route('attendance.generate');
     }
     return redirect()->route('login');
 });
@@ -31,10 +32,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-// Attendance routes (for interns)
+// Attendance routes (for interns - no scan, only generate and history)
 Route::middleware(['auth'])->prefix('attendance')->name('attendance.')->group(function () {
-    Route::get('/scan', [ScanController::class, 'index'])->name('scan');
-    Route::post('/process', [ScanController::class, 'process'])->name('process');
     Route::get('/generate', [QrCodeController::class, 'generate'])->name('generate');
     Route::post('/qr/refresh', [QrCodeController::class, 'refresh'])->name('qr.refresh');
     Route::get('/history', [ScanController::class, 'history'])->name('history');
@@ -46,6 +45,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     // Intern management
     Route::resource('interns', InternController::class)->except(['show']);
+
+    // Scan QR (moved from user to admin)
+    Route::get('/scan', [ScanController::class, 'index'])->name('scan');
+    Route::post('/scan/process', [ScanController::class, 'process'])->name('scan.process');
 
     // Attendance
     Route::get('/attendance', [AttendanceController::class, 'index'])->name('attendance.index');

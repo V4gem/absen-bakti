@@ -11,7 +11,7 @@ class ScanController extends Controller
 {
     public function index()
     {
-        return view('attendance.scan');
+        return view('admin.scan.index');
     }
 
     public function process(Request $request)

@@ -334,10 +334,6 @@
 
     <!-- Bottom Navigation -->
     <nav class="nav-bottom">
-        <a href="{{ route('attendance.scan') }}" class="nav-item">
-            <i data-lucide="scan"></i>
-            Scan
-        </a>
         <a href="{{ route('attendance.generate') }}" class="nav-item">
             <i data-lucide="qr-code"></i>
             Generate

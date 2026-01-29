@@ -63,10 +63,33 @@
                 </h4>
 
                 <div class="form-group" style="max-width: 200px;">
-                    <label class="form-label">Menit</label>
-                    <input type="time" name="late_tolerance" class="form-control"
-                        value="{{ old('late_tolerance', substr($setting->late_tolerance, 0, 5)) }}" required>
-                    <small style="color: var(--text-secondary);">Format: HH:MM (contoh: 00:15 = 15 menit)</small>
+                    <label class="form-label">Durasi Toleransi (Menit)</label>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <input type="number" name="late_tolerance_minutes" class="form-control"
+                            value="{{ old('late_tolerance_minutes', $toleranceMinutes ?? 30) }}" min="0" max="180" required
+                            style="text-align: center; font-size: 18px; font-weight: 600;">
+                        <span style="color: var(--text-secondary); font-weight: 500;">menit</span>
+                    </div>
+                </div>
+
+                <div
+                    style="background: #fef3c7; padding: 16px; border-radius: 12px; margin-top: 16px; border-left: 4px solid #f59e0b;">
+                    <div style="display: flex; align-items: flex-start; gap: 12px;">
+                        <i data-lucide="lightbulb"
+                            style="width: 20px; height: 20px; color: #b45309; flex-shrink: 0; margin-top: 2px;"></i>
+                        <div style="font-size: 13px; color: #92400e;">
+                            <p style="margin: 0 0 8px 0; font-weight: 600;">Cara Kerja Toleransi:</p>
+                            <p style="margin: 0 0 4px 0;">• Masukkan jumlah <strong>menit</strong> toleransi keterlambatan
+                            </p>
+                            <p style="margin: 0 0 4px 0;">• Toleransi dihitung dari <strong>Jam Masuk Mulai</strong></p>
+                            <p style="margin: 0 0 8px 0;">• Absen setelah batas toleransi = <strong>Terlambat</strong></p>
+                            <p style="margin: 0; padding: 8px 12px; background: rgba(0,0,0,0.05); border-radius: 6px;">
+                                <strong>Contoh:</strong> Jam Masuk 05:30 + Toleransi 30 menit = Batas tepat waktu
+                                <strong>06:00</strong><br>
+                                Absen sebelum 06:00 → Hadir, Absen setelah 06:00 → Terlambat
+                            </p>
+                        </div>
+                    </div>
                 </div>
 
                 <div style="display: flex; gap: 12px; margin-top: 32px;">

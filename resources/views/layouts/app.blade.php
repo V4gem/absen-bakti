@@ -260,13 +260,9 @@
             {{ $slot }}
         </main>
 
-        <!-- Bottom Navigation for Employees -->
+        <!-- Bottom Navigation for Interns (no Scan - moved to admin) -->
         @if(!Auth::user()->isAdmin())
             <nav class="nav-bottom">
-                <a href="{{ route('attendance.scan') }}" class="nav-item">
-                    <i data-lucide="scan"></i>
-                    Scan
-                </a>
                 <a href="{{ route('attendance.generate') }}" class="nav-item">
                     <i data-lucide="qr-code"></i>
                     Generate

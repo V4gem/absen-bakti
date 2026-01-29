@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
 
 class InternController extends Controller
 {
@@ -40,33 +41,42 @@ class InternController extends Controller
             'alamat' => 'nullable|string',
         ]);
 
-        // Use provided password or default to NIM
-        $password = $request->filled('password') ? $validated['password'] : $validated['nim'];
+        try {
+            DB::beginTransaction();
 
-        $user = User::create([
-            'name' => $validated['nama'],
-            'email' => $validated['email'],
-            'password' => Hash::make($password),
-            'role' => 'intern',
-        ]);
+            // Use provided password or default to NIM
+            $password = $request->filled('password') ? $validated['password'] : $validated['nim'];
 
-        Intern::create([
-            'user_id' => $user->id,
-            'nim' => $validated['nim'],
-            'nama' => $validated['nama'],
-            'divisi' => $validated['divisi'],
-            'institusi' => $validated['institusi'] ?? null,
-            'jenis_kelamin' => $validated['jenis_kelamin'],
-            'periode_mulai' => $validated['periode_mulai'] ?? null,
-            'periode_selesai' => $validated['periode_selesai'] ?? null,
-            'pembimbing' => $validated['pembimbing'] ?? null,
-            'status' => $validated['status'],
-            'telepon' => $validated['telepon'] ?? null,
-            'alamat' => $validated['alamat'] ?? null,
-        ]);
+            $user = User::create([
+                'name' => $validated['nama'],
+                'email' => $validated['email'],
+                'password' => Hash::make($password),
+                'role' => 'intern',
+            ]);
 
-        return redirect()->route('admin.interns.index')
-            ->with('success', 'Internship berhasil ditambahkan!');
+            Intern::create([
+                'user_id' => $user->id,
+                'nim' => $validated['nim'],
+                'nama' => $validated['nama'],
+                'divisi' => $validated['divisi'],
+                'institusi' => $validated['institusi'] ?? null,
+                'jenis_kelamin' => $validated['jenis_kelamin'],
+                'periode_mulai' => $validated['periode_mulai'] ?? null,
+                'periode_selesai' => $validated['periode_selesai'] ?? null,
+                'pembimbing' => $validated['pembimbing'] ?? null,
+                'status' => $validated['status'],
+                'telepon' => $validated['telepon'] ?? null,
+                'alamat' => $validated['alamat'] ?? null,
+            ]);
+
+            DB::commit();
+
+            return redirect()->route('admin.interns.index')
+                ->with('success', 'Internship berhasil ditambahkan!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->withInput()->with('error', 'Gagal menambahkan data: ' . $e->getMessage());
+        }
     }
 
     public function edit(Intern $intern)
@@ -92,41 +102,62 @@ class InternController extends Controller
             'alamat' => 'nullable|string',
         ]);
 
-        $userData = [
-            'name' => $validated['nama'],
-            'email' => $validated['email'],
-        ];
+        try {
+            DB::beginTransaction();
 
-        // Update password if provided
-        if ($request->filled('password')) {
-            $userData['password'] = Hash::make($validated['password']);
+            $userData = [
+                'name' => $validated['nama'],
+                'email' => $validated['email'],
+            ];
+
+            // Update password if provided
+            if ($request->filled('password')) {
+                $userData['password'] = Hash::make($validated['password']);
+            }
+
+            $intern->user->update($userData);
+
+            $intern->update([
+                'nim' => $validated['nim'],
+                'nama' => $validated['nama'],
+                'divisi' => $validated['divisi'],
+                'institusi' => $validated['institusi'] ?? null,
+                'jenis_kelamin' => $validated['jenis_kelamin'],
+                'periode_mulai' => $validated['periode_mulai'] ?? null,
+                'periode_selesai' => $validated['periode_selesai'] ?? null,
+                'pembimbing' => $validated['pembimbing'] ?? null,
+                'status' => $validated['status'],
+                'telepon' => $validated['telepon'] ?? null,
+                'alamat' => $validated['alamat'] ?? null,
+            ]);
+
+            DB::commit();
+
+            return redirect()->route('admin.interns.index')
+                ->with('success', 'Data internship berhasil diperbarui!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->withInput()->with('error', 'Gagal memperbarui data: ' . $e->getMessage());
         }
-
-        $intern->user->update($userData);
-
-        $intern->update([
-            'nim' => $validated['nim'],
-            'nama' => $validated['nama'],
-            'divisi' => $validated['divisi'],
-            'institusi' => $validated['institusi'] ?? null,
-            'jenis_kelamin' => $validated['jenis_kelamin'],
-            'periode_mulai' => $validated['periode_mulai'] ?? null,
-            'periode_selesai' => $validated['periode_selesai'] ?? null,
-            'pembimbing' => $validated['pembimbing'] ?? null,
-            'status' => $validated['status'],
-            'telepon' => $validated['telepon'] ?? null,
-            'alamat' => $validated['alamat'] ?? null,
-        ]);
-
-        return redirect()->route('admin.interns.index')
-            ->with('success', 'Data internship berhasil diperbarui!');
     }
 
     public function destroy(Intern $intern)
     {
-        $intern->user->delete();
+        try {
+            DB::beginTransaction();
 
-        return redirect()->route('admin.interns.index')
-            ->with('success', 'Internship berhasil dihapus!');
+            // Delete user (cascade should handle intern deletion, but explicitly doing it in code if needed)
+            $intern->user->delete();
+            // Or if cascade is not set up correctly:
+            // $intern->delete();
+
+            DB::commit();
+
+            return redirect()->route('admin.interns.index')
+                ->with('success', 'Internship berhasil dihapus!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error', 'Gagal menghapus data: ' . $e->getMessage());
+        }
     }
 }

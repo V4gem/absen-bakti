@@ -462,10 +462,6 @@
 
     <!-- Bottom Navigation -->
     <nav class="nav-bottom">
-        <a href="{{ route('attendance.scan') }}" class="nav-item">
-            <i data-lucide="scan"></i>
-            Scan
-        </a>
         <a href="{{ route('attendance.generate') }}" class="nav-item active">
             <i data-lucide="qr-code"></i>
             Generate
@@ -533,14 +529,24 @@
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                        'Accept': 'application/json'
                     },
                     body: JSON.stringify({ type: currentType })
                 });
 
-                const data = await response.json();
+                // Check if response is OK
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('Server error:', response.status, errorText);
+                    alert('Error: ' + response.status + ' - Gagal refresh QR Code');
+                    return;
+                }
 
-                if (data.success) {
+                const data = await response.json();
+                console.log('Response data:', data);
+
+                if (data.success && data.qr_image) {
                     qrCode.innerHTML = data.qr_image;
                     remainingSeconds = data.remaining_seconds;
                     expiredOverlay.classList.remove('show');
@@ -548,14 +554,18 @@
 
                     clearInterval(timerInterval);
                     startTimer();
+                } else {
+                    console.error('Invalid response:', data);
+                    alert('QR Code tidak dapat di-generate. Silakan refresh halaman.');
                 }
             } catch (error) {
                 console.error('Error:', error);
+                alert('Terjadi kesalahan. Silakan coba lagi.');
+            } finally {
+                refreshBtn.disabled = false;
+                refreshBtn.innerHTML = '<i data-lucide="refresh-cw" style="width: 20px; height: 20px;"></i> Refresh QR Code';
+                lucide.createIcons();
             }
-
-            refreshBtn.disabled = false;
-            refreshBtn.innerHTML = '<i data-lucide="refresh-cw" style="width: 20px; height: 20px;"></i> Refresh QR Code';
-            lucide.createIcons();
         }
 
         // Start timer on page load

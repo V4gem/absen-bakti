@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Scan QR Code - InternAbsen</title>
+    <title>Scan QR Code - Admin - InternAbsen</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,7 +130,7 @@
 
         .scanner-container {
             width: 100%;
-            max-width: 400px;
+            max-width: 500px;
             text-align: center;
         }
 
@@ -153,9 +153,9 @@
         /* Scanner Box */
         .scanner-box {
             position: relative;
-            width: 100%;
+            width: 90vw;
+            max-width: 450px;
             aspect-ratio: 1;
-            max-width: 320px;
             margin: 0 auto 24px;
             border-radius: 24px;
             overflow: hidden;
@@ -181,73 +181,35 @@
         }
 
         .scanner-frame::before {
-            content: '';
-            position: absolute;
-            inset: 40px;
-            border: 2px solid var(--secondary);
-            border-radius: 16px;
-            animation: pulse 2s ease-in-out infinite;
+            display: none;
         }
 
         .corner {
-            position: absolute;
-            width: 30px;
-            height: 30px;
-            border: 4px solid var(--secondary);
-        }
-
-        .corner.tl {
-            top: 30px;
-            left: 30px;
-            border-right: none;
-            border-bottom: none;
-            border-radius: 8px 0 0 0;
-        }
-
-        .corner.tr {
-            top: 30px;
-            right: 30px;
-            border-left: none;
-            border-bottom: none;
-            border-radius: 0 8px 0 0;
-        }
-
-        .corner.bl {
-            bottom: 30px;
-            left: 30px;
-            border-right: none;
-            border-top: none;
-            border-radius: 0 0 0 8px;
-        }
-
-        .corner.br {
-            bottom: 30px;
-            right: 30px;
-            border-left: none;
-            border-top: none;
-            border-radius: 0 0 8px 0;
+            display: none;
         }
 
         .scan-line {
             position: absolute;
-            left: 40px;
-            right: 40px;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, var(--secondary), transparent);
-            animation: scan 2s ease-in-out infinite;
-            box-shadow: 0 0 10px var(--secondary);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 350px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--secondary), var(--secondary), transparent);
+            animation: scan 2.5s ease-in-out infinite;
+            box-shadow: 0 0 20px var(--secondary), 0 0 40px var(--secondary);
+            border-radius: 2px;
         }
 
         @keyframes scan {
 
             0%,
             100% {
-                top: 40px;
+                top: calc(50% - 175px);
                 opacity: 1;
             }
 
             50% {
-                top: calc(100% - 43px);
+                top: calc(50% + 170px);
                 opacity: 1;
             }
         }
@@ -536,37 +498,15 @@
             </div>
 
             <div class="actions">
-                <a href="{{ route('attendance.generate') }}" class="btn btn-primary">
-                    <i data-lucide="qr-code" style="width: 20px; height: 20px;"></i>
-                    Generate QR
-                </a>
-                <a href="{{ route('attendance.history') }}" class="btn btn-secondary">
-                    <i data-lucide="history" style="width: 20px; height: 20px;"></i>
-                    Riwayat
+                <a href="{{ route('admin.dashboard') }}" class="btn btn-secondary">
+                    <i data-lucide="arrow-left" style="width: 20px; height: 20px;"></i>
+                    Kembali ke Dashboard
                 </a>
             </div>
         </div>
     </main>
 
-    <!-- Bottom Navigation -->
-    <nav class="nav-bottom">
-        <a href="{{ route('attendance.scan') }}" class="nav-item active">
-            <i data-lucide="scan"></i>
-            Scan
-        </a>
-        <a href="{{ route('attendance.generate') }}" class="nav-item">
-            <i data-lucide="qr-code"></i>
-            Generate
-        </a>
-        <a href="{{ route('attendance.history') }}" class="nav-item">
-            <i data-lucide="clock"></i>
-            Riwayat
-        </a>
-        <a href="{{ route('profile.edit') }}" class="nav-item">
-            <i data-lucide="user"></i>
-            Profil
-        </a>
-    </nav>
+
 
     <!-- Success/Error Modal -->
     <div class="modal-overlay" id="modal">
@@ -614,7 +554,7 @@
 
             const config = {
                 fps: 10,
-                qrbox: { width: 220, height: 220 },
+                qrbox: { width: 350, height: 350 },
                 aspectRatio: 1.0
             };
 
@@ -649,7 +589,7 @@
             updateStatus('ready', 'Memproses...');
 
             try {
-                const response = await fetch('{{ route('attendance.process') }}', {
+                const response = await fetch('{{ route('admin.scan.process') }}', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

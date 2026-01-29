@@ -38,12 +38,26 @@ class AttendanceSetting extends Model
 
     public function isLate(): bool
     {
+        // If not in check-in time window, don't mark as late
         if (!$this->isCheckInTime()) return false;
 
         $now = now();
-        $lateTime = \Carbon\Carbon::parse($this->check_in_start)
-            ->addMinutes((int) substr($this->late_tolerance, 3, 2));
 
-        return $now->greaterThan($lateTime);
+        // Parse late_tolerance as HH:MM:SS format (e.g., "00:30:00" = 30 minutes)
+        // late_tolerance represents how many minutes after check_in_start is considered late
+        $toleranceParts = explode(':', $this->late_tolerance);
+        $toleranceMinutes = 0;
+
+        if (count($toleranceParts) >= 2) {
+            $hours = (int) $toleranceParts[0];
+            $minutes = (int) $toleranceParts[1];
+            $toleranceMinutes = ($hours * 60) + $minutes;
+        }
+
+        // Calculate late threshold: check_in_start + tolerance
+        $checkInStart = \Carbon\Carbon::parse($this->check_in_start);
+        $lateThreshold = $checkInStart->copy()->addMinutes($toleranceMinutes);
+
+        return $now->greaterThan($lateThreshold);
     }
 }
