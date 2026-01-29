@@ -82,15 +82,18 @@
 
         .main {
             flex: 1;
-            padding: 20px 20px 30px;
+            padding: 24px 24px 36px;
             overflow-y: auto;
             flex: 1;
+            max-width: 540px;
+            margin: 0 auto;
+            width: 100%;
         }
 
         .title {
-            font-size: 28px;
+            font-size: 32px;
             font-weight: 800;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             background: linear-gradient(135deg, var(--text) 0%, var(--secondary) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -101,16 +104,16 @@
         .attendance-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 16px;
         }
 
         .attendance-item {
             background: linear-gradient(135deg, var(--card-solid) 0%, var(--primary-dark) 100%);
-            border-radius: 16px;
-            padding: 18px 20px;
+            border-radius: 20px;
+            padding: 22px 24px;
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 18px;
             transition: all 0.3s ease;
             border: 1px solid var(--border);
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
@@ -122,9 +125,9 @@
         }
 
         .attendance-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -146,13 +149,13 @@
         }
 
         .attendance-type {
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 700;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
         }
 
         .attendance-date {
-            font-size: 13px;
+            font-size: 14px;
             color: var(--text-muted);
         }
 
@@ -161,7 +164,7 @@
         }
 
         .time-value {
-            font-size: 20px;
+            font-size: 24px;
             font-weight: 800;
             font-family: 'SF Mono', 'Courier New', monospace;
             color: var(--secondary);
@@ -169,11 +172,11 @@
 
         .status-badge {
             display: inline-block;
-            padding: 5px 12px;
-            border-radius: 8px;
-            font-size: 11px;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 12px;
             font-weight: 700;
-            margin-top: 6px;
+            margin-top: 8px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
@@ -282,6 +285,104 @@
             width: 24px;
             height: 24px;
         }
+
+        /* User Dropdown */
+        .user-menu {
+            position: relative;
+        }
+
+        .user-dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .user-dropdown-trigger:hover {
+            background: rgba(59, 233, 190, 0.1);
+            border-color: var(--secondary);
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .user-dropdown-trigger .chevron {
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+            transition: transform 0.3s ease;
+        }
+
+        .user-dropdown-trigger.active .chevron {
+            transform: rotate(180deg);
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 180px;
+            background: var(--card-solid);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .user-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            border: none;
+            background: transparent;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(59, 233, 190, 0.1);
+            color: var(--secondary);
+        }
+
+        .dropdown-item.logout {
+            color: #ef4444;
+        }
+
+        .dropdown-item.logout:hover {
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+        }
+
+        .dropdown-item i {
+            width: 18px;
+            height: 18px;
+        }
     </style>
 </head>
 
@@ -291,6 +392,26 @@
         <div class="logo">
             <div class="logo-icon">I</div>
             <h1>InternAbsen</h1>
+        </div>
+        <div class="user-menu">
+            <div class="user-dropdown-trigger" onclick="toggleDropdown()">
+                <i data-lucide="user-circle" style="width: 20px; height: 20px; color: var(--secondary);"></i>
+                <span class="user-name">{{ auth()->user()->display_name }}</span>
+                <i data-lucide="chevron-down" class="chevron"></i>
+            </div>
+            <div class="user-dropdown" id="userDropdown">
+                <a href="{{ route('profile.edit') }}" class="dropdown-item">
+                    <i data-lucide="user"></i>
+                    Profil Saya
+                </a>
+                <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
+                    @csrf
+                    <button type="submit" class="dropdown-item logout">
+                        <i data-lucide="log-out"></i>
+                        Keluar
+                    </button>
+                </form>
+            </div>
         </div>
     </header>
 
@@ -350,6 +471,27 @@
 
     <script>
         lucide.createIcons();
+
+        // User dropdown toggle
+        function toggleDropdown() {
+            const trigger = document.querySelector('.user-dropdown-trigger');
+            const dropdown = document.getElementById('userDropdown');
+            trigger.classList.toggle('active');
+            dropdown.classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function (e) {
+            const userMenu = document.querySelector('.user-menu');
+            if (userMenu && !userMenu.contains(e.target)) {
+                const trigger = document.querySelector('.user-dropdown-trigger');
+                const dropdown = document.getElementById('userDropdown');
+                if (trigger && dropdown) {
+                    trigger.classList.remove('active');
+                    dropdown.classList.remove('active');
+                }
+            }
+        });
     </script>
 </body>
 

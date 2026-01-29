@@ -35,7 +35,7 @@ class AuthenticatedSessionController extends Controller
             return redirect()->intended(route('admin.dashboard'));
         }
 
-        return redirect()->intended(route('attendance.scan'));
+        return redirect()->intended(route('attendance.generate'));
     }
 
     /**
