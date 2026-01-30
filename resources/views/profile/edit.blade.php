@@ -14,7 +14,6 @@
 
     <style>
         :root {
-            /* Brand Colors - Navy, Red, Teal */
             --primary: #2a3584;
             --primary-dark: #1e2760;
             --primary-light: #4a5cb8;
@@ -22,8 +21,6 @@
             --secondary-dark: #2bc9a0;
             --accent: #c62229;
             --accent-light: #e84a50;
-
-            /* Dark Navy Theme */
             --bg: #151b40;
             --bg-dark: #0f1330;
             --card: rgba(42, 53, 132, 0.5);
@@ -108,154 +105,129 @@
             text-align: center;
         }
 
-        /* Cards */
-        .profile-card {
+        /* Profile Header Card */
+        .profile-header {
+            background: linear-gradient(135deg, var(--card-solid) 0%, var(--primary-dark) 100%);
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .user-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            box-shadow: 0 8px 30px rgba(59, 233, 190, 0.3);
+        }
+
+        .user-name {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .user-email {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 18px;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-aktif {
+            background: rgba(59, 233, 190, 0.15);
+            color: var(--secondary);
+        }
+
+        .status-nonaktif {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+
+        .status-selesai {
+            background: rgba(96, 165, 250, 0.15);
+            color: #60a5fa;
+        }
+
+        /* Info Card */
+        .info-card {
             background: linear-gradient(135deg, var(--card-solid) 0%, var(--primary-dark) 100%);
             border-radius: 20px;
-            padding: 28px;
+            padding: 24px;
             margin-bottom: 20px;
             border: 1px solid var(--border);
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
         }
 
         .card-title {
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 700;
-            margin-bottom: 8px;
+            margin-bottom: 20px;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
+            color: var(--secondary);
         }
 
         .card-title i {
-            color: var(--secondary);
-            width: 22px;
-            height: 22px;
+            width: 20px;
+            height: 20px;
         }
 
-        .card-description {
-            font-size: 14px;
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .info-row:first-of-type {
+            padding-top: 0;
+        }
+
+        .info-label {
             color: var(--text-muted);
-            margin-bottom: 24px;
-        }
-
-        /* Form Styles */
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-label {
-            display: block;
             font-size: 14px;
+            font-weight: 500;
+        }
+
+        .info-value {
             font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 16px 18px;
-            background: var(--primary-dark);
-            border: 1px solid var(--border);
-            border-radius: 14px;
+            font-size: 15px;
             color: var(--text);
-            font-size: 15px;
-            font-family: inherit;
-            transition: all 0.3s ease;
+            text-align: right;
+            max-width: 60%;
         }
 
-        .form-input:focus {
-            outline: none;
-            border-color: var(--secondary);
-            box-shadow: 0 0 0 3px rgba(59, 233, 190, 0.1);
-        }
-
-        .form-input::placeholder {
-            color: var(--text-muted);
-        }
-
-        .error-text {
-            color: var(--accent-light);
-            font-size: 12px;
-            margin-top: 6px;
-        }
-
-        /* Buttons */
-        .btn {
-            padding: 16px 28px;
-            border-radius: 14px;
-            font-size: 15px;
-            font-weight: 700;
-            border: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
-            color: var(--primary-dark);
-            box-shadow: 0 4px 15px rgba(59, 233, 190, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(59, 233, 190, 0.4);
-        }
-
-        .btn-danger {
-            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
-            color: white;
-            box-shadow: 0 4px 15px rgba(198, 34, 41, 0.3);
-        }
-
-        .btn-danger:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(198, 34, 41, 0.4);
-        }
-
-        .success-message {
-            background: rgba(59, 233, 190, 0.15);
+        .info-value.highlight {
             color: var(--secondary);
-            padding: 12px 16px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        /* User Info Card */
-        .user-avatar {
-            width: 90px;
-            height: 90px;
-            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 18px;
-            font-size: 36px;
-            font-weight: 800;
-            color: var(--primary-dark);
-        }
-
-        .user-role {
-            display: inline-block;
-            padding: 8px 16px;
-            background: rgba(59, 233, 190, 0.15);
-            color: var(--secondary);
-            border-radius: 24px;
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
         }
 
         /* Navigation */
@@ -316,7 +288,7 @@
             border-color: var(--secondary);
         }
 
-        .user-name {
+        .user-dropdown-trigger .user-name-header {
             font-size: 14px;
             font-weight: 600;
             color: var(--text);
@@ -404,14 +376,10 @@
         <div class="user-menu">
             <div class="user-dropdown-trigger" onclick="toggleDropdown()">
                 <i data-lucide="user-circle" style="width: 20px; height: 20px; color: var(--secondary);"></i>
-                <span class="user-name">{{ auth()->user()->display_name }}</span>
+                <span class="user-name-header">{{ auth()->user()->display_name }}</span>
                 <i data-lucide="chevron-down" class="chevron"></i>
             </div>
             <div class="user-dropdown" id="userDropdown">
-                <a href="{{ route('profile.edit') }}" class="dropdown-item">
-                    <i data-lucide="user"></i>
-                    Profil Saya
-                </a>
                 <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
                     @csrf
                     <button type="submit" class="dropdown-item logout">
@@ -426,112 +394,129 @@
     <!-- Main Content -->
     <main class="main">
         <h2 class="title">Profil Saya</h2>
-        <p class="subtitle">Kelola informasi akun Anda</p>
+        <p class="subtitle">Informasi data diri Anda</p>
 
-        @if(session('status') === 'profile-updated')
-            <div class="success-message">
-                <i data-lucide="check-circle" style="width: 18px; height: 18px;"></i>
-                Profil berhasil diperbarui!
-            </div>
-        @endif
-
-        @if(session('status') === 'password-updated')
-            <div class="success-message">
-                <i data-lucide="check-circle" style="width: 18px; height: 18px;"></i>
-                Password berhasil diperbarui!
-            </div>
-        @endif
-
-        <!-- Profile Info Card -->
-        <div class="profile-card" style="text-align: center;">
+        <!-- Profile Header Card -->
+        <div class="profile-header">
             <div class="user-avatar">
                 {{ strtoupper(substr(auth()->user()->display_name, 0, 1)) }}
             </div>
-            <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 4px;">{{ auth()->user()->display_name }}</h3>
-            <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 12px;">{{ auth()->user()->email }}</p>
-            <span class="user-role">{{ auth()->user()->role }}</span>
+            <h3 class="user-name">{{ auth()->user()->display_name }}</h3>
+            <p class="user-email">{{ auth()->user()->email }}</p>
+            @if(auth()->user()->isIntern() && auth()->user()->intern)
+                <span class="status-badge status-{{ auth()->user()->intern->status }}">
+                    <i data-lucide="{{ auth()->user()->intern->status === 'aktif' ? 'check-circle' : (auth()->user()->intern->status === 'selesai' ? 'award' : 'x-circle') }}"
+                        style="width: 14px; height: 14px;"></i>
+                    {{ auth()->user()->intern->status_label }}
+                </span>
+            @endif
         </div>
 
-        <!-- Update Profile Form -->
-        <div class="profile-card">
-            <div class="card-title">
-                <i data-lucide="user-cog"></i>
-                Informasi Profil
+        @if(auth()->user()->isIntern() && auth()->user()->intern)
+            @php $intern = auth()->user()->intern; @endphp
+
+            <!-- Personal Information -->
+            <div class="info-card">
+                <div class="card-title">
+                    <i data-lucide="user"></i>
+                    Informasi Pribadi
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Nama Lengkap</span>
+                    <span class="info-value">{{ $intern->nama }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">NIM</span>
+                    <span class="info-value highlight">{{ $intern->nim }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Jenis Kelamin</span>
+                    <span class="info-value">{{ $intern->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan' }}</span>
+                </div>
+                @if($intern->telepon)
+                    <div class="info-row">
+                        <span class="info-label">No. Telepon</span>
+                        <span class="info-value">{{ $intern->telepon }}</span>
+                    </div>
+                @endif
+                @if($intern->alamat)
+                    <div class="info-row">
+                        <span class="info-label">Alamat</span>
+                        <span class="info-value">{{ $intern->alamat }}</span>
+                    </div>
+                @endif
             </div>
-            <p class="card-description">Perbarui nama dan email akun Anda</p>
 
-            <form method="POST" action="{{ route('profile.update') }}">
-                @csrf
-                @method('patch')
-
-                <div class="form-group">
-                    <label class="form-label">Nama</label>
-                    <input type="text" name="name" class="form-input" value="{{ old('name', $user->name) }}" required>
-                    @error('name')
-                        <p class="error-text">{{ $message }}</p>
-                    @enderror
+            <!-- Internship Information -->
+            <div class="info-card">
+                <div class="card-title">
+                    <i data-lucide="briefcase"></i>
+                    Informasi Magang
                 </div>
-
-                <div class="form-group">
-                    <label class="form-label">Email</label>
-                    <input type="email" name="email" class="form-input" value="{{ old('email', $user->email) }}"
-                        required>
-                    @error('email')
-                        <p class="error-text">{{ $message }}</p>
-                    @enderror
+                <div class="info-row">
+                    <span class="info-label">Divisi</span>
+                    <span class="info-value highlight">{{ $intern->divisi }}</span>
                 </div>
-
-                <button type="submit" class="btn btn-primary" style="width: 100%;">
-                    <i data-lucide="save" style="width: 18px; height: 18px;"></i>
-                    Simpan Perubahan
-                </button>
-            </form>
-        </div>
-
-        <!-- Update Password Form -->
-        <div class="profile-card">
-            <div class="card-title">
-                <i data-lucide="lock"></i>
-                Ubah Password
+                <div class="info-row">
+                    <span class="info-label">Institusi</span>
+                    <span class="info-value">{{ $intern->institusi ?? '-' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Periode Magang</span>
+                    <span class="info-value">{{ $intern->periode_label }}</span>
+                </div>
+                @if($intern->pembimbing)
+                    <div class="info-row">
+                        <span class="info-label">Pembimbing</span>
+                        <span class="info-value">{{ $intern->pembimbing }}</span>
+                    </div>
+                @endif
             </div>
-            <p class="card-description">Pastikan menggunakan password yang kuat</p>
 
-            <form method="POST" action="{{ route('password.update') }}">
-                @csrf
-                @method('put')
-
-                <div class="form-group">
-                    <label class="form-label">Password Saat Ini</label>
-                    <input type="password" name="current_password" class="form-input"
-                        placeholder="Masukkan password saat ini">
-                    @error('current_password', 'updatePassword')
-                        <p class="error-text">{{ $message }}</p>
-                    @enderror
+            <!-- Account Information -->
+            <div class="info-card">
+                <div class="card-title">
+                    <i data-lucide="shield"></i>
+                    Informasi Akun
                 </div>
-
-                <div class="form-group">
-                    <label class="form-label">Password Baru</label>
-                    <input type="password" name="password" class="form-input" placeholder="Masukkan password baru">
-                    @error('password', 'updatePassword')
-                        <p class="error-text">{{ $message }}</p>
-                    @enderror
+                <div class="info-row">
+                    <span class="info-label">Email</span>
+                    <span class="info-value">{{ auth()->user()->email }}</span>
                 </div>
-
-                <div class="form-group">
-                    <label class="form-label">Konfirmasi Password Baru</label>
-                    <input type="password" name="password_confirmation" class="form-input"
-                        placeholder="Ulangi password baru">
-                    @error('password_confirmation', 'updatePassword')
-                        <p class="error-text">{{ $message }}</p>
-                    @enderror
+                <div class="info-row">
+                    <span class="info-label">Role</span>
+                    <span class="info-value highlight">{{ ucfirst(auth()->user()->role) }}</span>
                 </div>
-
-                <button type="submit" class="btn btn-primary" style="width: 100%;">
-                    <i data-lucide="key" style="width: 18px; height: 18px;"></i>
-                    Ubah Password
-                </button>
-            </form>
-        </div>
+                <div class="info-row">
+                    <span class="info-label">Bergabung Sejak</span>
+                    <span class="info-value">{{ auth()->user()->created_at->format('d M Y') }}</span>
+                </div>
+            </div>
+        @else
+            <!-- Non-Intern User -->
+            <div class="info-card">
+                <div class="card-title">
+                    <i data-lucide="shield"></i>
+                    Informasi Akun
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Nama</span>
+                    <span class="info-value">{{ auth()->user()->name }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Email</span>
+                    <span class="info-value">{{ auth()->user()->email }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Role</span>
+                    <span class="info-value highlight">{{ ucfirst(auth()->user()->role) }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Bergabung Sejak</span>
+                    <span class="info-value">{{ auth()->user()->created_at->format('d M Y') }}</span>
+                </div>
+            </div>
+        @endif
     </main>
 
     <!-- Bottom Navigation -->
@@ -553,7 +538,6 @@
     <script>
         lucide.createIcons();
 
-        // User dropdown toggle
         function toggleDropdown() {
             const trigger = document.querySelector('.user-dropdown-trigger');
             const dropdown = document.getElementById('userDropdown');
@@ -561,7 +545,6 @@
             dropdown.classList.toggle('active');
         }
 
-        // Close dropdown when clicking outside
         document.addEventListener('click', function (e) {
             const userMenu = document.querySelector('.user-menu');
             if (userMenu && !userMenu.contains(e.target)) {
