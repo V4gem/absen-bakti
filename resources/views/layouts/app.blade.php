@@ -358,7 +358,11 @@
 
         <!-- Page Content -->
         <main>
-            {{ $slot }}
+            @hasSection('content')
+                @yield('content')
+            @else
+                {{ $slot ?? '' }}
+            @endif
         </main>
 
         <!-- Bottom Navigation for Interns (no Scan - moved to admin) -->
