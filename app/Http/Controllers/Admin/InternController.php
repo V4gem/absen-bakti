@@ -146,10 +146,7 @@ class InternController extends Controller
         try {
             DB::beginTransaction();
 
-            // Delete user (cascade should handle intern deletion, but explicitly doing it in code if needed)
             $intern->user->delete();
-            // Or if cascade is not set up correctly:
-            // $intern->delete();
 
             DB::commit();
 
