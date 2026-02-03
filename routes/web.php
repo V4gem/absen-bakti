@@ -4,12 +4,14 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\QrCodeController;
 use App\Http\Controllers\ScanController;
+use App\Http\Controllers\LeaveRequestController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\InternController;
 use App\Http\Controllers\Admin\AttendanceController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\HolidayController;
+use App\Http\Controllers\Admin\LeaveRequestController as AdminLeaveRequestController;
 
 use Illuminate\Support\Facades\Auth;
 
@@ -28,6 +30,11 @@ Route::get('/', function () {
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+
+    // Leave requests for interns
+    Route::get('/leave', [LeaveRequestController::class, 'index'])->name('leave.index');
+    Route::get('/leave/create', [LeaveRequestController::class, 'create'])->name('leave.create');
+    Route::post('/leave', [LeaveRequestController::class, 'store'])->name('leave.store');
 });
 
 // Attendance routes (for interns - no scan, only generate and history)
@@ -61,6 +68,12 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     // Settings
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
     Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
+
+    // Leave requests management
+    Route::get('/leave-requests', [AdminLeaveRequestController::class, 'index'])->name('leave.index');
+    Route::get('/leave-requests/{id}', [AdminLeaveRequestController::class, 'show'])->name('leave.show');
+    Route::post('/leave-requests/{id}/approve', [AdminLeaveRequestController::class, 'approve'])->name('leave.approve');
+    Route::post('/leave-requests/{id}/reject', [AdminLeaveRequestController::class, 'reject'])->name('leave.reject');
 });
 
 require __DIR__ . '/auth.php';

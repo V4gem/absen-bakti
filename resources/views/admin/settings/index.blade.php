@@ -12,7 +12,7 @@
                 @csrf
 
                 <div style="background: var(--primary-light); padding: 16px; border-radius: 12px; margin-bottom: 24px;">
-                    <div style="display: flex; align-items: center; gap: 12px; color: var(--primary-dark);">
+                    <div style="display: flex; align-items: center; gap: 12px; color: white;">
                         <i data-lucide="info" style="width: 20px; height: 20px;"></i>
                         <p style="margin: 0; font-size: 14px;">
                             Atur rentang waktu untuk absen masuk dan pulang. Siswa yang absen lebih dari waktu toleransi

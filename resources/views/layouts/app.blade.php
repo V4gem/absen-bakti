@@ -18,12 +18,12 @@
 
     <style>
         :root {
-            /* Brand Colors - Navy, Red, Teal */
+            /* Brand Colors - Navy, Red, Gold */
             --primary: #2a3584;
             --primary-dark: #1e2760;
             --primary-light: #4a5cb8;
-            --secondary: #3be9be;
-            --secondary-dark: #2bc9a0;
+            --secondary: #f59e0b;
+            --secondary-dark: #d97706;
             --accent: #c62229;
 
             /* Dark Navy Theme for Interns */
@@ -33,7 +33,7 @@
             --card-solid: #1e2760;
             --text: #ffffff;
             --text-muted: rgba(255, 255, 255, 0.7);
-            --border: rgba(59, 233, 190, 0.2);
+            --border: rgba(245, 158, 11, 0.2);
         }
 
         body {
@@ -165,7 +165,7 @@
         .logo-icon {
             width: 44px;
             height: 44px;
-            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            background: white;
             border-radius: 12px;
             display: flex;
             align-items: center;
@@ -173,7 +173,7 @@
             font-weight: 800;
             font-size: 18px;
             color: var(--primary-dark);
-            box-shadow: 0 4px 15px rgba(59, 233, 190, 0.3);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
         }
 
         .logo h1 {
@@ -316,8 +316,9 @@
         @else
             <header class="header">
                 <div class="logo">
-                    <div class="logo-icon">I</div>
-                    <h1>InternAbsen</h1>
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo"
+                        style="width: 44px; height: 44px; object-fit: contain;">
+                    <h1>Bakti Komdigi</h1>
                 </div>
                 <div class="user-menu">
                     <div class="user-dropdown-trigger" onclick="toggleDropdown()">
@@ -329,6 +330,10 @@
                         <a href="{{ route('profile.edit') }}" class="dropdown-item">
                             <i data-lucide="user"></i>
                             Profil Saya
+                        </a>
+                        <a href="{{ route('leave.index') }}" class="dropdown-item">
+                            <i data-lucide="file-clock"></i>
+                            Izin/Sakit
                         </a>
                         <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
                             @csrf

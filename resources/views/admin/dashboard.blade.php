@@ -140,7 +140,7 @@
                                 <td style="font-weight: 500;">{{ $attendance->user->display_name }}</td>
                                 <td>{{ $attendance->user->intern->divisi ?? '-' }}</td>
                                 <td>
-                                    <span class="badge {{ $attendance->type === 'masuk' ? 'badge-info' : 'badge-secondary' }}">
+                                    <span class="badge badge-info">
                                         {{ $attendance->type === 'masuk' ? 'Masuk' : 'Pulang' }}
                                     </span>
                                 </td>

@@ -61,8 +61,8 @@
             --warning-light: #fef3c7;
             --danger: #c62229;
             --danger-light: #fee2e2;
-            --info: #3be9be;
-            --info-light: #d1faf5;
+            --info: #f59e0b;
+            --info-light: #fef3c7;
 
             /* Sizing */
             --sidebar-width: 280px;
@@ -131,7 +131,7 @@
         .sidebar-logo {
             width: 48px;
             height: 48px;
-            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            background: white;
             border-radius: var(--radius-md);
             display: flex;
             align-items: center;
@@ -139,7 +139,7 @@
             color: var(--primary-dark);
             font-weight: 800;
             font-size: 18px;
-            box-shadow: 0 4px 20px var(--secondary-glow);
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
             transition: transform 0.3s ease;
         }
 
@@ -905,16 +905,20 @@
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <div class="sidebar-header" style="display: flex; align-items: center; gap: 15px; padding: 20px;">
-    <div class="sidebar-logo" style="flex-shrink: 0;">
-        <img src="{{ asset('bakti.png') }}" alt="" style="width: 50px; height: 50px; border-radius: 10px; object-fit: cover;">
-    </div>
+            <div style="display: flex; align-items: center; gap: 15px; padding: 20px;">
+                <div
+                    style="background: white; padding: 12px; border-radius: 20px; box-shadow: 0 4px 15px rgba(255,255,255,0.15);">
+                    <img src="{{ asset('images/logo.png') }}" alt=""
+                        style="width: 48px; height: 48px; object-fit: contain; display: block;">
+                </div>
 
-    <div class="sidebar-brand">
-        <h1 style="margin: 0; font-size: 1.2rem; color: white; font-weight: bold;">Bakti Komdigi</h1>
-        <span style="font-size: 0.75rem; color: rgba(255,255,255,0.7); display: block; line-height: 1.2;">Sistem Absensi Magang Bakti</span>
-    </div>
-</div>
+                <div class="sidebar-brand">
+                    <h1 style="margin: 0; font-size: 1.2rem; color: white; font-weight: bold;">Bakti Komdigi</h1>
+                    <span
+                        style="font-size: 0.75rem; color: rgba(255,255,255,0.7); display: block; line-height: 1.3;">Sistem
+                        Absensi Magang</span>
+                </div>
+            </div>
         </div>
 
         <nav class="sidebar-nav">
@@ -934,6 +938,11 @@
                     class="nav-item {{ request()->routeIs('admin.attendance.*') ? 'active' : '' }}">
                     <i data-lucide="scan-line"></i>
                     Kehadiran
+                </a>
+                <a href="{{ route('admin.leave.index') }}"
+                    class="nav-item {{ request()->routeIs('admin.leave.*') ? 'active' : '' }}">
+                    <i data-lucide="file-clock"></i>
+                    Izin/Sakit
                 </a>
                 <a href="{{ route('admin.reports.index') }}"
                     class="nav-item {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">

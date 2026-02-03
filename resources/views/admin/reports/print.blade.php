@@ -185,7 +185,7 @@
             {{ strtoupper($reportType === 'daily' ? 'HARIAN' : ($reportType === 'weekly' ? 'MINGGUAN' : 'BULANAN')) }}
             BAKTI
         </h1>
-        <h2>SISTEM ABSENSI INTERNSHIP - INTERNABSEN</h2>
+        <h2>SISTEM ABSENSI INTERNSHIP - BAKTI KOMDIGI</h2>
         <p>Periode: {{ $periodLabel }}</p>
         @if($divisi)
             <p>Divisi: {{ $divisi }}</p>

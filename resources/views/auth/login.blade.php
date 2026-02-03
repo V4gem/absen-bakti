@@ -19,8 +19,8 @@
             --primary: #2a3584;
             --primary-dark: #1e2760;
             --primary-light: #4a5cb8;
-            --secondary: #3be9be;
-            --secondary-dark: #2bc9a0;
+            --secondary: #f59e0b;
+            --secondary-dark: #d97706;
             --accent: #c62229;
             --accent-dark: #a51d23;
         }
@@ -106,13 +106,13 @@
         .brand-logo {
             width: 88px;
             height: 88px;
-            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            background: white;
             border-radius: 22px;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 2rem;
-            box-shadow: 0 20px 50px rgba(59, 233, 190, 0.35);
+            box-shadow: 0 20px 50px rgba(255, 255, 255, 0.2);
             transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
@@ -528,11 +528,8 @@
         <div class="brand-panel">
             <div class="brand-content">
                 <div class="brand-logo">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                    </svg>
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo"
+                        style="width: 100%; height: 100%; object-fit: contain;">
                 </div>
                 <h1 class="brand-title">InternAbsen Bakti Komdigi</h1>
                 <p class="brand-subtitle">Sistem absensi modern berbasis QR Code untuk anak magang dan internship</p>
@@ -580,11 +577,8 @@
                 <!-- Mobile Brand (hidden on desktop) -->
                 <div class="mobile-brand">
                     <div class="brand-logo">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                        </svg>
+                        <img src="{{ asset('images/logo.png') }}" alt="Logo"
+                            style="width: 100%; height: 100%; object-fit: contain;">
                     </div>
                     <h2>InternAbsen Bakti Komdigi</h2>
                 </div>
