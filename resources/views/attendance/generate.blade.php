@@ -474,6 +474,11 @@
     </style>
 </head>
 
+@php
+    $isWeekend = now()->isWeekend();
+    $dayName = now()->locale('id')->isoFormat('dddd');
+@endphp
+
 <body>
     <!-- Header -->
     <header class="header">
@@ -506,6 +511,32 @@
             </div>
         </div>
     </header>
+
+    @if($isWeekend)
+        <!-- Weekend Popup Modal -->
+        <div id="weekendModal"
+            style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 9999; backdrop-filter: blur(10px);">
+            <div
+                style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: 24px; padding: 40px; max-width: 400px; text-align: center; border: 2px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
+                <div
+                    style="width: 80px; height: 80px; background: rgba(245, 158, 11, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+                    <i data-lucide="calendar-off" style="width: 40px; height: 40px; color: var(--secondary);"></i>
+                </div>
+                <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 12px; color: white;">Hari Libur</h2>
+                <p style="color: var(--text-muted); font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
+                    Hari ini adalah <strong style="color: var(--secondary);">{{ $dayName }}</strong>.<br>
+                    Tidak dapat melakukan absensi di hari libur.
+                </p>
+                <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 24px;">
+                    Selamat beristirahat! 🎉
+                </p>
+                <button onclick="document.getElementById('weekendModal').style.display='none'"
+                    style="background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%); color: var(--primary-dark); padding: 14px 32px; border-radius: 12px; border: none; font-weight: 700; font-size: 15px; cursor: pointer;">
+                    Mengerti
+                </button>
+            </div>
+        </div>
+    @endif
 
     <!-- Main Content -->
     <main class="main">

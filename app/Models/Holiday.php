@@ -32,10 +32,10 @@ class Holiday extends Model
     {
         $date = Carbon::parse($date);
 
-        // Check if it's Sunday
-        if ($date->isSunday()) {
+        // Check if it's a weekend (Saturday or Sunday)
+        if ($date->isWeekend()) {
             $holiday = new self();
-            $holiday->name = 'Hari Minggu';
+            $holiday->name = $date->isSaturday() ? 'Hari Sabtu' : 'Hari Minggu';
             $holiday->type = 'national';
             $holiday->start_date = $date;
             $holiday->end_date = $date;
