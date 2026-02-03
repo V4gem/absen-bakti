@@ -23,7 +23,7 @@
 
         <div class="stat-card animate-fade-in delay-3">
             <div class="stat-icon warning">
-                <i data-lucide="palm-tree"></i>
+                <i data-lucide="check-circle"></i>
             </div>
             <div class="stat-value">{{ $stats['finished_interns'] }}</div>
             <div class="stat-label">Sudah Selesai</div>
@@ -84,15 +84,15 @@
                 <h3 class="card-title">Statistik Mingguan</h3>
             </div>
             <div class="card-body">
-                <div class="chart-container" style="height: 180px;">
+                <div class="chart-container" style="height: 180px; overflow: hidden;">
                     @foreach($weeklyData as $day)
                         <div class="chart-bar-group">
-                            <div class="chart-bars" style="height: 140px;">
+                            <div class="chart-bars" style="height: 140px; overflow: hidden;">
                                 <div class="chart-bar hadir"
-                                    style="height: {{ max(($day['hadir'] / max($stats['active_interns'], 1)) * 100, 5) }}%;">
+                                    style="height: {{ min(max(($day['hadir'] / max($stats['active_interns'], 1)) * 100, 5), 100) }}%; max-height: 100%;">
                                 </div>
                                 <div class="chart-bar terlambat"
-                                    style="height: {{ max(($day['terlambat'] / max($stats['active_interns'], 1)) * 100, 5) }}%;">
+                                    style="height: {{ min(max(($day['terlambat'] / max($stats['active_interns'], 1)) * 100, 5), 100) }}%; max-height: 100%;">
                                 </div>
                             </div>
                             <span class="chart-label">{{ $day['date'] }}</span>
