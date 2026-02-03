@@ -26,10 +26,10 @@
             --primary-light: #4a5cb8;
             --primary-glow: rgba(42, 53, 132, 0.3);
 
-            --secondary: #3be9be;
-            --secondary-dark: #2bc9a0;
-            --secondary-light: #6ef0d0;
-            --secondary-glow: rgba(59, 233, 190, 0.3);
+            --secondary: #ffffff;
+            --secondary-dark: #1e2760;
+            --secondary-light: #b6b2b2;
+            --secondary-glow: rgba(207, 207, 207, 0.3);
 
             --accent: #c62229;
             --accent-dark: #a51d23;
@@ -905,11 +905,16 @@
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <div class="sidebar-logo">BK</div>
-            <div class="sidebar-brand">
-                <h1>Bakti Komdigi</h1>
-                <span>Sistem Absensi Magang Bakti</span>
-            </div>
+            <div class="sidebar-header" style="display: flex; align-items: center; gap: 15px; padding: 20px;">
+    <div class="sidebar-logo" style="flex-shrink: 0;">
+        <img src="{{ asset('bakti.png') }}" alt="" style="width: 50px; height: 50px; border-radius: 10px; object-fit: cover;">
+    </div>
+
+    <div class="sidebar-brand">
+        <h1 style="margin: 0; font-size: 1.2rem; color: white; font-weight: bold;">Bakti Komdigi</h1>
+        <span style="font-size: 0.75rem; color: rgba(255,255,255,0.7); display: block; line-height: 1.2;">Sistem Absensi Magang Bakti</span>
+    </div>
+</div>
         </div>
 
         <nav class="sidebar-nav">

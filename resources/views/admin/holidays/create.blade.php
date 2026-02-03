@@ -14,7 +14,7 @@
                 <div class="form-group">
                     <label class="form-label">Nama Hari Libur *</label>
                     <input type="text" name="name" class="form-control @error('name') border-danger @enderror"
-                        value="{{ old('name') }}" required placeholder="contoh: Libur Semester Ganjil 2025/2026">
+                        value="{{ old('name') }}" required placeholder="contoh: Libur Nasional">
                     @error('name')
                         <span style="color: var(--danger); font-size: 12px;">{{ $message }}</span>
                     @enderror
