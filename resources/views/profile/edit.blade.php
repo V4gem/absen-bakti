@@ -370,8 +370,11 @@
     <!-- Header -->
     <header class="header">
         <div class="logo">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo"
-                style="width: 44px; height: 44px; object-fit: contain;">
+            <div
+                style="background: white; padding: 10px; border-radius: 16px; box-shadow: 0 4px 15px rgba(255,255,255,0.15);">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo"
+                    style="width: 36px; height: 36px; object-fit: contain; display: block;">
+            </div>
             <h1>Bakti Komdigi</h1>
         </div>
         <div class="user-menu">
