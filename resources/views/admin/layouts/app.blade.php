@@ -905,10 +905,10 @@
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <div class="sidebar-logo">IA</div>
+            <div class="sidebar-logo">BK</div>
             <div class="sidebar-brand">
-                <h1>InternAbsen</h1>
-                <span>Sistem Absensi Magang</span>
+                <h1>Bakti Komdigi</h1>
+                <span>Sistem Absensi Magang Bakti</span>
             </div>
         </div>
 
