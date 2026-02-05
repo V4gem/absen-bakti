@@ -423,38 +423,128 @@
     <main class="main">
         <h2 class="title">Riwayat Absensi</h2>
 
-        <div class="attendance-list">
-            @forelse($attendances as $attendance)
-                <div class="attendance-item">
-                    <div class="attendance-icon {{ $attendance->type }}">
-                        <i data-lucide="{{ $attendance->type === 'masuk' ? 'log-in' : 'log-out' }}"
-                            style="width: 26px; height: 26px;"></i>
-                    </div>
-                    <div class="attendance-details">
-                        <div class="attendance-type">Absen {{ ucfirst($attendance->type) }}</div>
-                        <div class="attendance-date">{{ $attendance->checked_at->format('l, d F Y') }}</div>
-                    </div>
-                    <div class="attendance-time">
-                        <div class="time-value">{{ $attendance->checked_at->format('H:i') }}</div>
-                        <span class="status-badge status-{{ $attendance->status }}">
-                            {{ ucfirst($attendance->status) }}
-                        </span>
-                    </div>
-                </div>
-            @empty
-                <div class="empty-state">
-                    <i data-lucide="calendar-x"></i>
-                    <p>Belum ada riwayat absensi</p>
-                    <span>Riwayat absensi akan muncul di sini</span>
-                </div>
-            @endforelse
+        <div
+            style="display: flex; gap: 12px; margin-bottom: 24px; background: rgba(0,0,0,0.2); padding: 4px; border-radius: 12px;">
+            <button onclick="switchTab('attendance')" id="tab-attendance" class="tab-btn active"
+                style="flex: 1; padding: 10px; border: none; background: transparent; color: var(--text-muted); font-weight: 600; font-size: 14px; border-radius: 10px; cursor: pointer; transition: all 0.3s ease;">
+                Absensi
+            </button>
+            <button onclick="switchTab('leave')" id="tab-leave" class="tab-btn"
+                style="flex: 1; padding: 10px; border: none; background: transparent; color: var(--text-muted); font-weight: 600; font-size: 14px; border-radius: 10px; cursor: pointer; transition: all 0.3s ease;">
+                Izin/Sakit
+            </button>
         </div>
 
-        @if($attendances->hasPages())
-            <div class="pagination">
-                {{ $attendances->links() }}
+        <!-- Attendance List -->
+        <div id="section-attendance" class="history-section">
+            <div class="attendance-list">
+                @forelse($attendances as $attendance)
+                    <div class="attendance-item">
+                        <div class="attendance-icon {{ $attendance->type }}">
+                            <i data-lucide="{{ $attendance->type === 'masuk' ? 'log-in' : 'log-out' }}"
+                                style="width: 26px; height: 26px;"></i>
+                        </div>
+                        <div class="attendance-details">
+                            <div class="attendance-type">Absen {{ ucfirst($attendance->type) }}</div>
+                            <div class="attendance-date">{{ $attendance->checked_at->format('l, d F Y') }}</div>
+                        </div>
+                        <div class="attendance-time">
+                            <div class="time-value">{{ $attendance->checked_at->format('H:i') }}</div>
+                            <span class="status-badge status-{{ $attendance->status }}">
+                                {{ ucfirst($attendance->status) }}
+                            </span>
+                        </div>
+                    </div>
+                @empty
+                    <div class="empty-state">
+                        <i data-lucide="calendar-x"></i>
+                        <p>Belum ada riwayat absensi</p>
+                        <span>Riwayat absensi akan muncul di sini</span>
+                    </div>
+                @endforelse
             </div>
-        @endif
+
+            @if($attendances->hasPages())
+                <div class="pagination">
+                    {{ $attendances->appends(['tab' => 'attendance'])->links() }}
+                </div>
+            @endif
+        </div>
+
+        <!-- Leave List -->
+        <div id="section-leave" class="history-section" style="display: none;">
+            <div class="attendance-list">
+                @forelse($leaveRequests as $leave)
+                    <div class="attendance-item">
+                        <div class="attendance-icon"
+                            style="background: {{ $leave->type === 'sakit' ? 'rgba(245, 158, 11, 0.2)' : 'rgba(59, 130, 246, 0.2)' }}; color: {{ $leave->type === 'sakit' ? '#f59e0b' : '#3b82f6' }};">
+                            <i data-lucide="{{ $leave->type === 'sakit' ? 'thermometer' : 'file-text' }}"
+                                style="width: 26px; height: 26px;"></i>
+                        </div>
+                        <div class="attendance-details">
+                            <div class="attendance-type">{{ $leave->getTypeLabel() }}</div>
+                            <div class="attendance-date">{{ $leave->date->format('l, d F Y') }}</div>
+                            <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px; line-height: 1.4;">
+                                {{ Str::limit($leave->reason, 50) }}
+                            </div>
+                        </div>
+                        <div class="attendance-time">
+                            <span class="status-badge"
+                                style="background: {{ $leave->status === 'approved' ? 'rgba(59, 233, 190, 0.2)' : ($leave->status === 'rejected' ? 'rgba(198, 34, 41, 0.2)' : 'rgba(245, 158, 11, 0.2)') }};
+                                                   color: {{ $leave->status === 'approved' ? 'var(--secondary)' : ($leave->status === 'rejected' ? 'var(--accent-light)' : '#f59e0b') }};">
+                                {{ $leave->getStatusLabel() }}
+                            </span>
+                        </div>
+                    </div>
+                @empty
+                    <div class="empty-state">
+                        <i data-lucide="clipboard-list"></i>
+                        <p>Belum ada pengajuan</p>
+                        <span>Riwayat izin/sakit akan muncul di sini</span>
+                    </div>
+                @endforelse
+            </div>
+
+            @if($leaveRequests->hasPages())
+                <div class="pagination">
+                    {{ $leaveRequests->appends(['tab' => 'leave'])->links() }}
+                </div>
+            @endif
+        </div>
+
+        <style>
+            .tab-btn.active {
+                background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%) !important;
+                color: var(--primary-dark) !important;
+                box-shadow: 0 2px 10px rgba(245, 158, 11, 0.2);
+            }
+        </style>
+
+        <script>
+            function switchTab(tab) {
+                // Update buttons
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.getElementById('tab-' + tab).classList.add('active');
+
+                // Update sections
+                document.querySelectorAll('.history-section').forEach(section => section.style.display = 'none');
+                document.getElementById('section-' + tab).style.display = 'block';
+
+                // Persist selection via URL param if needed, but for now simple switch
+                const url = new URL(window.location);
+                url.searchParams.set('tab', tab);
+                window.history.pushState({}, '', url);
+            }
+
+            // Check URL param on load
+            document.addEventListener('DOMContentLoaded', () => {
+                const urlParams = new URLSearchParams(window.location.search);
+                const tab = urlParams.get('tab');
+                if (tab && (tab === 'attendance' || tab === 'leave')) {
+                    switchTab(tab);
+                }
+            });
+        </script>
     </main>
 
     <!-- Bottom Navigation -->

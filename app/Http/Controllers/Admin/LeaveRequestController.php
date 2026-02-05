@@ -88,4 +88,21 @@ class LeaveRequestController extends Controller
         return redirect()->route('admin.leave.index')
             ->with('success', 'Pengajuan berhasil ditolak.');
     }
+
+    public function downloadDocument($id)
+    {
+        $leaveRequest = LeaveRequest::findOrFail($id);
+
+        if (!$leaveRequest->document_path) {
+            abort(404, 'Dokumen tidak ditemukan');
+        }
+
+        $path = storage_path('app/public/' . $leaveRequest->document_path);
+
+        if (!file_exists($path)) {
+            abort(404, 'File tidak ditemukan');
+        }
+
+        return response()->file($path);
+    }
 }

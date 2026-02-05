@@ -98,8 +98,11 @@ class InternController extends Controller
             'periode_selesai' => 'nullable|date|after_or_equal:periode_mulai',
             'pembimbing' => 'nullable|string|max:255',
             'status' => 'required|in:aktif,nonaktif,selesai',
+            'status_reason' => 'required_if:status,nonaktif|nullable|string',
             'telepon' => 'nullable|string|max:20',
             'alamat' => 'nullable|string',
+        ], [
+            'status_reason.required_if' => 'Alasan status non-aktif wajib diisi.',
         ]);
 
         try {
@@ -127,6 +130,7 @@ class InternController extends Controller
                 'periode_selesai' => $validated['periode_selesai'] ?? null,
                 'pembimbing' => $validated['pembimbing'] ?? null,
                 'status' => $validated['status'],
+                'status_reason' => $validated['status'] === 'nonaktif' ? $validated['status_reason'] : null,
                 'telepon' => $validated['telepon'] ?? null,
                 'alamat' => $validated['alamat'] ?? null,
             ]);

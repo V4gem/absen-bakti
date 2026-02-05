@@ -38,6 +38,11 @@ class ReportController extends Controller
                 $endDate = $dateCarbon->copy()->endOfMonth();
                 $periodLabel = $dateCarbon->format('F Y');
                 break;
+            case 'yearly':
+                $startDate = $dateCarbon->copy()->startOfYear();
+                $endDate = $dateCarbon->copy()->endOfYear();
+                $periodLabel = 'Tahun ' . $dateCarbon->format('Y');
+                break;
             default:
                 $startDate = $dateCarbon->copy()->startOfDay();
                 $endDate = $dateCarbon->copy()->endOfDay();
@@ -128,6 +133,11 @@ class ReportController extends Controller
                 $startDate = $dateCarbon->copy()->startOfMonth();
                 $endDate = $dateCarbon->copy()->endOfMonth();
                 $periodLabel = $dateCarbon->format('F Y');
+                break;
+            case 'yearly':
+                $startDate = $dateCarbon->copy()->startOfYear();
+                $endDate = $dateCarbon->copy()->endOfYear();
+                $periodLabel = 'Tahun ' . $dateCarbon->format('Y');
                 break;
             default:
                 $startDate = $dateCarbon->copy()->startOfDay();

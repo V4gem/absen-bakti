@@ -113,6 +113,64 @@
         </div>
     </div>
 
+    <!-- Pending Leave Requests Notification -->
+    @if($pendingLeaveCount > 0)
+        <div class="card animate-fade-in" style="margin-bottom: 32px; border-left: 4px solid var(--accent);">
+            <div class="card-header">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="background: rgba(198, 34, 41, 0.15); padding: 10px; border-radius: 10px;">
+                        <i data-lucide="bell-ring" style="width: 20px; height: 20px; color: var(--accent);"></i>
+                    </div>
+                    <div>
+                        <h3 class="card-title" style="margin: 0;">Pengajuan Izin Menunggu</h3>
+                        <span style="font-size: 13px; color: var(--text-secondary);">{{ $pendingLeaveCount }} pengajuan perlu
+                            ditinjau</span>
+                    </div>
+                </div>
+                <a href="{{ route('admin.leave.index') }}" class="btn btn-primary btn-sm">
+                    <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    Lihat Semua
+                </a>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Tipe</th>
+                                <th>Tanggal</th>
+                                <th>Alasan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($pendingLeaveRequests as $leave)
+                                <tr>
+                                    <td style="font-weight: 500;">{{ $leave->user->display_name }}</td>
+                                    <td>
+                                        <span class="badge {{ $leave->type === 'sakit' ? 'badge-warning' : 'badge-info' }}">
+                                            {{ $leave->getTypeLabel() }}
+                                        </span>
+                                    </td>
+                                    <td style="color: var(--text-secondary);">{{ $leave->date->format('d M Y') }}</td>
+                                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                        {{ Str::limit($leave->reason, 40) }}
+                                    </td>
+                                    <td>
+                                        <a href="{{ route('admin.leave.show', $leave->id) }}" class="btn btn-outline btn-sm">
+                                            Tinjau
+                                        </a>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    @endif
+
     <!-- Recent Attendance -->
     <div class="card animate-fade-in">
         <div class="card-header">
@@ -129,6 +187,7 @@
                         <tr>
                             <th>Nama</th>
                             <th>Jabatan</th>
+                            <th>Tanggal</th>
                             <th>Tipe</th>
                             <th>Status</th>
                             <th>Waktu</th>
@@ -139,6 +198,7 @@
                             <tr>
                                 <td style="font-weight: 500;">{{ $attendance->user->display_name }}</td>
                                 <td>{{ $attendance->user->intern->divisi ?? '-' }}</td>
+                                <td style="color: var(--text-secondary);">{{ $attendance->checked_at->format('d M Y') }}</td>
                                 <td>
                                     <span class="badge badge-info">
                                         {{ $attendance->type === 'masuk' ? 'Masuk' : 'Pulang' }}
@@ -157,7 +217,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" style="text-align: center; color: var(--text-secondary); padding: 40px;">
+                                <td colspan="6" style="text-align: center; color: var(--text-secondary); padding: 40px;">
                                     Belum ada data absensi hari ini
                                 </td>
                             </tr>

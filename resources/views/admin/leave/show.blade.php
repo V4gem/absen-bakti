@@ -85,7 +85,7 @@
                     <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border);">
                         <span style="display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">Dokumen
                             Pendukung</span>
-                        <a href="{{ Storage::url($leaveRequest->document_path) }}" target="_blank"
+                        <a href="{{ route('admin.leave.document', $leaveRequest->id) }}" target="_blank"
                             class="btn btn-outline btn-sm">
                             <i data-lucide="file-text" style="width: 14px; height: 14px;"></i>
                             Lihat Dokumen

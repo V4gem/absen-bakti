@@ -22,6 +22,7 @@
                         <option value="daily" {{ $reportType === 'daily' ? 'selected' : '' }}>Harian</option>
                         <option value="weekly" {{ $reportType === 'weekly' ? 'selected' : '' }}>Mingguan</option>
                         <option value="monthly" {{ $reportType === 'monthly' ? 'selected' : '' }}>Bulanan</option>
+                        <option value="yearly" {{ $reportType === 'yearly' ? 'selected' : '' }}>Tahunan</option>
                     </select>
                 </div>
 

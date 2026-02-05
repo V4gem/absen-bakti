@@ -18,6 +18,7 @@ class Intern extends Model
         'periode_selesai',
         'pembimbing',
         'status',
+        'status_reason',
         'telepon',
         'alamat',
     ];

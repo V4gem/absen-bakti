@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Attendance;
 use App\Models\Intern;
+use App\Models\LeaveRequest;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -42,6 +43,14 @@ class DashboardController extends Controller
             ];
         }
 
-        return view('admin.dashboard', compact('stats', 'todayAttendance', 'recentAttendances', 'weeklyData'));
+        // Pending leave requests for notification
+        $pendingLeaveRequests = LeaveRequest::pending()
+            ->with('user')
+            ->latest()
+            ->take(5)
+            ->get();
+        $pendingLeaveCount = LeaveRequest::pending()->count();
+
+        return view('admin.dashboard', compact('stats', 'todayAttendance', 'recentAttendances', 'weeklyData', 'pendingLeaveRequests', 'pendingLeaveCount'));
     }
 }

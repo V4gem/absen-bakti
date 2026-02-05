@@ -72,6 +72,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     // Leave requests management
     Route::get('/leave-requests', [AdminLeaveRequestController::class, 'index'])->name('leave.index');
     Route::get('/leave-requests/{id}', [AdminLeaveRequestController::class, 'show'])->name('leave.show');
+    Route::get('/leave-requests/{id}/document', [AdminLeaveRequestController::class, 'downloadDocument'])->name('leave.document');
     Route::post('/leave-requests/{id}/approve', [AdminLeaveRequestController::class, 'approve'])->name('leave.approve');
     Route::post('/leave-requests/{id}/reject', [AdminLeaveRequestController::class, 'reject'])->name('leave.reject');
 });

@@ -143,8 +143,12 @@ class ScanController extends Controller
 
         $attendances = Attendance::where('user_id', $user->id)
             ->orderBy('checked_at', 'desc')
-            ->paginate(20);
+            ->paginate(20, ['*'], 'attendances_page');
 
-        return view('attendance.history', compact('attendances'));
+        $leaveRequests = \App\Models\LeaveRequest::where('user_id', $user->id)
+            ->orderBy('created_at', 'desc')
+            ->paginate(20, ['*'], 'leaves_page');
+
+        return view('attendance.history', compact('attendances', 'leaveRequests'));
     }
 }

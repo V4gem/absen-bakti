@@ -85,7 +85,7 @@
 
                     <div class="form-group">
                         <label class="form-label">Status <span style="color: var(--danger);">*</span></label>
-                        <select name="status" class="form-control" required>
+                        <select name="status" class="form-control" id="statusSelect" required onchange="toggleReason()">
                             <option value="aktif" {{ old('status', $intern->status) === 'aktif' ? 'selected' : '' }}>Aktif
                             </option>
                             <option value="nonaktif" {{ old('status', $intern->status) === 'nonaktif' ? 'selected' : '' }}>
@@ -93,6 +93,15 @@
                             <option value="selesai" {{ old('status', $intern->status) === 'selesai' ? 'selected' : '' }}>
                                 Selesai</option>
                         </select>
+                    </div>
+
+                    <div class="form-group" id="reasonGroup" style="display: none;">
+                        <label class="form-label">Alasan Non-aktif <span style="color: var(--danger);">*</span></label>
+                        <textarea name="status_reason" class="form-control" rows="2"
+                            placeholder="Alasan status non-aktif...">{{ old('status_reason', $intern->status_reason) }}</textarea>
+                        @error('status_reason')
+                            <span style="color: var(--danger); font-size: 12px;">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     <div class="form-group">
@@ -154,5 +163,23 @@
 @endsection
 
 @push('scripts')
-    <script>lucide.createIcons();</script>
+    <script>
+        lucide.createIcons();
+
+        function toggleReason() {
+            const status = document.getElementById('statusSelect').value;
+            const reasonGroup = document.getElementById('reasonGroup');
+
+            if (status === 'nonaktif') {
+                reasonGroup.style.display = 'block';
+                reasonGroup.querySelector('textarea').required = true;
+            } else {
+                reasonGroup.style.display = 'none';
+                reasonGroup.querySelector('textarea').required = false;
+            }
+        }
+
+        // Initial check
+        document.addEventListener('DOMContentLoaded', toggleReason);
+    </script>
 @endpush
