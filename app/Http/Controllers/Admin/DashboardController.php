@@ -20,12 +20,27 @@ class DashboardController extends Controller
         ];
 
         $totalActive = Intern::where('status', 'aktif')->count();
+
+        // Count approved leave requests for today
+        $todayIzin = LeaveRequest::whereDate('date', today())
+            ->where('status', 'approved')
+            ->where('type', 'izin')
+            ->count();
+        $todaySakit = LeaveRequest::whereDate('date', today())
+            ->where('status', 'approved')
+            ->where('type', 'sakit')
+            ->count();
+
+        // Count attendance from Attendance table
+        $hadirCount = Attendance::today()->checkIn()->where('status', 'hadir')->count();
+        $terlambatCount = Attendance::today()->checkIn()->where('status', 'terlambat')->count();
+
         $todayAttendance = [
-            'hadir' => Attendance::today()->checkIn()->where('status', 'hadir')->count(),
-            'terlambat' => Attendance::today()->checkIn()->where('status', 'terlambat')->count(),
-            'izin' => Attendance::today()->checkIn()->where('status', 'izin')->count(),
-            'sakit' => Attendance::today()->checkIn()->where('status', 'sakit')->count(),
-            'alpha' => max(0, $totalActive - Attendance::today()->checkIn()->count()),
+            'hadir' => $hadirCount,
+            'terlambat' => $terlambatCount,
+            'izin' => $todayIzin,
+            'sakit' => $todaySakit,
+            'alpha' => max(0, $totalActive - $hadirCount - $terlambatCount - $todayIzin - $todaySakit),
         ];
 
         $recentAttendances = Attendance::with('user')

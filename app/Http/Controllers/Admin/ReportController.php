@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Attendance;
 use App\Models\Intern;
 use App\Models\Holiday;
+use App\Models\LeaveRequest;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 
@@ -62,11 +63,17 @@ class ReportController extends Controller
                 ->where('type', 'masuk')
                 ->get();
 
+            // Get leave requests from LeaveRequest table
+            $leaveRequests = LeaveRequest::where('user_id', $intern->user_id)
+                ->whereBetween('date', [$startDate->toDateString(), $endDate->toDateString()])
+                ->where('status', 'approved')
+                ->get();
+
             $intern->attendance_summary = [
                 'hadir' => $attendances->where('status', 'hadir')->count(),
                 'terlambat' => $attendances->where('status', 'terlambat')->count(),
-                'izin' => $attendances->where('status', 'izin')->count(),
-                'sakit' => $attendances->where('status', 'sakit')->count(),
+                'izin' => $leaveRequests->where('type', 'izin')->count(),
+                'sakit' => $leaveRequests->where('type', 'sakit')->count(),
             ];
 
             return $intern;
@@ -157,11 +164,17 @@ class ReportController extends Controller
                 ->where('type', 'masuk')
                 ->get();
 
+            // Get leave requests from LeaveRequest table
+            $leaveRequests = LeaveRequest::where('user_id', $intern->user_id)
+                ->whereBetween('date', [$startDate->toDateString(), $endDate->toDateString()])
+                ->where('status', 'approved')
+                ->get();
+
             $intern->attendance_summary = [
                 'hadir' => $attendances->where('status', 'hadir')->count(),
                 'terlambat' => $attendances->where('status', 'terlambat')->count(),
-                'izin' => $attendances->where('status', 'izin')->count(),
-                'sakit' => $attendances->where('status', 'sakit')->count(),
+                'izin' => $leaveRequests->where('type', 'izin')->count(),
+                'sakit' => $leaveRequests->where('type', 'sakit')->count(),
             ];
 
             return $intern;

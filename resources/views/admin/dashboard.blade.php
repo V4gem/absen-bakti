@@ -39,7 +39,8 @@
     </div>
 
     <!-- Today's Attendance Summary -->
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px;">
+    <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 24px; margin-bottom: 32px;">
         <div class="card animate-fade-in">
             <div class="card-header">
                 <h3 class="card-title">Kehadiran Hari Ini</h3>

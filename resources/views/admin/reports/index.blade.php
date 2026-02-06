@@ -66,7 +66,7 @@
             @endif
 
             <!-- Summary Cards -->
-            <div class="stats-grid" style="margin-bottom: 24px;">
+            <div class="stats-grid" style="margin-bottom: 24px; grid-template-columns: repeat(3, 1fr);">
                 <div class="stat-card">
                     <div class="stat-icon primary">
                         <i data-lucide="users"></i>
@@ -87,6 +87,22 @@
                     </div>
                     <div class="stat-value">{{ $summary['terlambat'] }}</div>
                     <div class="stat-label">Terlambat</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"
+                        style="background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%); color: white; box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                    <div class="stat-value">{{ $summary['izin'] }}</div>
+                    <div class="stat-label">Izin</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"
+                        style="background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%); color: white; box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);">
+                        <i data-lucide="thermometer"></i>
+                    </div>
+                    <div class="stat-value">{{ $summary['sakit'] }}</div>
+                    <div class="stat-label">Sakit</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-icon danger">
