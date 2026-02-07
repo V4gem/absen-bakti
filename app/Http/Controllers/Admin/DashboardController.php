@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Attendance;
 use App\Models\Intern;
+use App\Models\Holiday;
 use App\Models\LeaveRequest;
 use Illuminate\Http\Request;
 
@@ -35,12 +36,22 @@ class DashboardController extends Controller
         $hadirCount = Attendance::today()->checkIn()->where('status', 'hadir')->count();
         $terlambatCount = Attendance::today()->checkIn()->where('status', 'terlambat')->count();
 
+        // Calculate Alpha using Service logic (centralized)
+        // We can instantiate service directly or inject it. Since strict refactor without changing signature text might be tricky,
+        // but for now let's use the service class logic.
+        // Ideally we should use dependency injection in the constructor or method.
+        // But to minimize changes, let's just use the logic or static helper?
+        // Service is an instance class.
+
+        $attendanceService = new \App\Services\AttendanceService();
+        $isWorkingDay = $attendanceService->isWorkingDay(today());
+
         $todayAttendance = [
             'hadir' => $hadirCount,
             'terlambat' => $terlambatCount,
             'izin' => $todayIzin,
             'sakit' => $todaySakit,
-            'alpha' => max(0, $totalActive - $hadirCount - $terlambatCount - $todayIzin - $todaySakit),
+            'alpha' => $isWorkingDay ? max(0, $totalActive - $hadirCount - $terlambatCount - $todayIzin - $todaySakit) : 0,
         ];
 
         $recentAttendances = Attendance::with('user')

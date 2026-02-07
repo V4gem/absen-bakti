@@ -57,25 +57,11 @@ class ReportController extends Controller
             $internQuery->where('divisi', $divisi);
         }
 
-        $interns = $internQuery->get()->map(function ($intern) use ($startDate, $endDate) {
-            $attendances = Attendance::where('user_id', $intern->user_id)
-                ->whereBetween('checked_at', [$startDate, $endDate])
-                ->where('type', 'masuk')
-                ->get();
+        // Initialize Attendance Service
+        $attendanceService = new \App\Services\AttendanceService();
 
-            // Get leave requests from LeaveRequest table
-            $leaveRequests = LeaveRequest::where('user_id', $intern->user_id)
-                ->whereBetween('date', [$startDate->toDateString(), $endDate->toDateString()])
-                ->where('status', 'approved')
-                ->get();
-
-            $intern->attendance_summary = [
-                'hadir' => $attendances->where('status', 'hadir')->count(),
-                'terlambat' => $attendances->where('status', 'terlambat')->count(),
-                'izin' => $leaveRequests->where('type', 'izin')->count(),
-                'sakit' => $leaveRequests->where('type', 'sakit')->count(),
-            ];
-
+        $interns = $internQuery->get()->map(function ($intern) use ($startDate, $endDate, $attendanceService) {
+            $intern->attendance_summary = $attendanceService->getInternAttendanceSummary($intern->user_id, $startDate, $endDate);
             return $intern;
         });
 
@@ -93,13 +79,15 @@ class ReportController extends Controller
             'terlambat' => $interns->sum(fn($e) => $e->attendance_summary['terlambat']),
             'izin' => $interns->sum(fn($e) => $e->attendance_summary['izin']),
             'sakit' => $interns->sum(fn($e) => $e->attendance_summary['sakit']),
-            'alpha' => $interns->filter(
-                fn($e) =>
-                $e->attendance_summary['hadir'] == 0 &&
-                    $e->attendance_summary['terlambat'] == 0 &&
-                    $e->attendance_summary['izin'] == 0 &&
-                    $e->attendance_summary['sakit'] == 0
-            )->count(),
+            'alpha' => ($reportType === 'daily' && !$attendanceService->isWorkingDay($dateCarbon))
+                ? 0
+                : $interns->filter(
+                    fn($e) =>
+                    $e->attendance_summary['hadir'] == 0 &&
+                        $e->attendance_summary['terlambat'] == 0 &&
+                        $e->attendance_summary['izin'] == 0 &&
+                        $e->attendance_summary['sakit'] == 0
+                )->count(),
         ];
 
         return view('admin.reports.index', compact(
@@ -158,25 +146,11 @@ class ReportController extends Controller
             $internQuery->where('divisi', $divisi);
         }
 
-        $interns = $internQuery->get()->map(function ($intern) use ($startDate, $endDate) {
-            $attendances = Attendance::where('user_id', $intern->user_id)
-                ->whereBetween('checked_at', [$startDate, $endDate])
-                ->where('type', 'masuk')
-                ->get();
+        // Initialize Attendance Service
+        $attendanceService = new \App\Services\AttendanceService();
 
-            // Get leave requests from LeaveRequest table
-            $leaveRequests = LeaveRequest::where('user_id', $intern->user_id)
-                ->whereBetween('date', [$startDate->toDateString(), $endDate->toDateString()])
-                ->where('status', 'approved')
-                ->get();
-
-            $intern->attendance_summary = [
-                'hadir' => $attendances->where('status', 'hadir')->count(),
-                'terlambat' => $attendances->where('status', 'terlambat')->count(),
-                'izin' => $leaveRequests->where('type', 'izin')->count(),
-                'sakit' => $leaveRequests->where('type', 'sakit')->count(),
-            ];
-
+        $interns = $internQuery->get()->map(function ($intern) use ($startDate, $endDate, $attendanceService) {
+            $intern->attendance_summary = $attendanceService->getInternAttendanceSummary($intern->user_id, $startDate, $endDate);
             return $intern;
         });
 
@@ -187,13 +161,15 @@ class ReportController extends Controller
             'terlambat' => $interns->sum(fn($e) => $e->attendance_summary['terlambat']),
             'izin' => $interns->sum(fn($e) => $e->attendance_summary['izin']),
             'sakit' => $interns->sum(fn($e) => $e->attendance_summary['sakit']),
-            'alpha' => $interns->filter(
-                fn($e) =>
-                $e->attendance_summary['hadir'] == 0 &&
-                    $e->attendance_summary['terlambat'] == 0 &&
-                    $e->attendance_summary['izin'] == 0 &&
-                    $e->attendance_summary['sakit'] == 0
-            )->count(),
+            'alpha' => ($reportType === 'daily' && !$attendanceService->isWorkingDay($dateCarbon))
+                ? 0
+                : $interns->filter(
+                    fn($e) =>
+                    $e->attendance_summary['hadir'] == 0 &&
+                        $e->attendance_summary['terlambat'] == 0 &&
+                        $e->attendance_summary['izin'] == 0 &&
+                        $e->attendance_summary['sakit'] == 0
+                )->count(),
         ];
 
         return view('admin.reports.print', compact('interns', 'reportType', 'periodLabel', 'summary', 'divisi', 'holiday'));

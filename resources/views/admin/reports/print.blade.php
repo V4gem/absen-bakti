@@ -190,9 +190,12 @@
         @if($divisi)
             <p>Divisi: {{ $divisi }}</p>
         @endif
-        @if($holiday && $reportType === 'daily')
+        @php
+            $isWeekend = \Carbon\Carbon::parse($date)->isWeekend();
+        @endphp
+        @if(($holiday || $isWeekend) && $reportType === 'daily')
             <p style="margin-top: 10px; padding: 8px; background: #FEF3C7; color: #D97706; border-radius: 4px;">
-                <strong>HARI LIBUR: {{ $holiday->name }}</strong>
+                <strong>{{ $holiday ? 'HARI LIBUR: ' . $holiday->name : 'HARI LIBUR: AKHIR PEKAN' }}</strong>
             </p>
         @endif
     </div>
@@ -220,7 +223,7 @@
         </div>
         <div class="summary-item">
             <div class="value color-red">{{ $summary['alpha'] }}</div>
-            <div class="label">{{ ($holiday && $reportType === 'daily') ? 'Libur' : 'Alpha' }}</div>
+            <div class="label">{{ (($holiday || $isWeekend) && $reportType === 'daily') ? 'Libur' : 'Alpha' }}</div>
         </div>
     </div>
 
@@ -253,14 +256,14 @@
                             <span class="badge badge-orange">{{ $intern->attendance_summary['izin'] }} Izin</span>
                         @elseif($intern->attendance_summary['sakit'] > 0)
                             <span class="badge badge-orange">{{ $intern->attendance_summary['sakit'] }} Sakit</span>
-                        @elseif($intern->attendance_summary['hadir'] == 0 && $intern->attendance_summary['terlambat'] == 0 && $intern->attendance_summary['izin'] == 0 && $intern->attendance_summary['sakit'] == 0)
-                            @if($holiday && $reportType === 'daily')
+                        @elseif($intern->attendance_summary['hadir'] > 0 || $intern->attendance_summary['terlambat'] > 0)
+                            <span class="badge badge-green">Hadir</span>
+                        @else
+                            @if(($holiday || $isWeekend) && $reportType === 'daily')
                                 <span class="badge badge-orange">Libur</span>
                             @else
                                 <span class="badge badge-red">Alpha</span>
                             @endif
-                        @else
-                            -
                         @endif
                     </td>
                 </tr>

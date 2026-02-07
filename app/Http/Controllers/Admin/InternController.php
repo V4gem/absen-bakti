@@ -23,23 +23,9 @@ class InternController extends Controller
         return view('admin.interns.create');
     }
 
-    public function store(Request $request)
+    public function store(\App\Http\Requests\Admin\StoreInternRequest $request)
     {
-        $validated = $request->validate([
-            'nim' => 'required|string|unique:interns,nim',
-            'nama' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'nullable|string|min:6',
-            'divisi' => 'required|string|max:255',
-            'institusi' => 'nullable|string|max:255',
-            'jenis_kelamin' => 'required|in:L,P',
-            'periode_mulai' => 'nullable|date',
-            'periode_selesai' => 'nullable|date|after_or_equal:periode_mulai',
-            'pembimbing' => 'nullable|string|max:255',
-            'status' => 'required|in:aktif,nonaktif,selesai',
-            'telepon' => 'nullable|string|max:20',
-            'alamat' => 'nullable|string',
-        ]);
+        $validated = $request->validated();
 
         try {
             DB::beginTransaction();
@@ -65,6 +51,7 @@ class InternController extends Controller
                 'periode_selesai' => $validated['periode_selesai'] ?? null,
                 'pembimbing' => $validated['pembimbing'] ?? null,
                 'status' => $validated['status'],
+                'status_reason' => $validated['status_reason'] ?? null, // Save reason if provided
                 'telepon' => $validated['telepon'] ?? null,
                 'alamat' => $validated['alamat'] ?? null,
             ]);
@@ -84,26 +71,9 @@ class InternController extends Controller
         return view('admin.interns.edit', compact('intern'));
     }
 
-    public function update(Request $request, Intern $intern)
+    public function update(\App\Http\Requests\Admin\UpdateInternRequest $request, Intern $intern)
     {
-        $validated = $request->validate([
-            'nim' => ['required', 'string', Rule::unique('interns', 'nim')->ignore($intern->id)],
-            'nama' => 'required|string|max:255',
-            'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($intern->user_id)],
-            'password' => 'nullable|string|min:6',
-            'divisi' => 'required|string|max:255',
-            'institusi' => 'nullable|string|max:255',
-            'jenis_kelamin' => 'required|in:L,P',
-            'periode_mulai' => 'nullable|date',
-            'periode_selesai' => 'nullable|date|after_or_equal:periode_mulai',
-            'pembimbing' => 'nullable|string|max:255',
-            'status' => 'required|in:aktif,nonaktif,selesai',
-            'status_reason' => 'required_if:status,nonaktif|nullable|string',
-            'telepon' => 'nullable|string|max:20',
-            'alamat' => 'nullable|string',
-        ], [
-            'status_reason.required_if' => 'Alasan status non-aktif wajib diisi.',
-        ]);
+        $validated = $request->validated();
 
         try {
             DB::beginTransaction();
@@ -130,7 +100,7 @@ class InternController extends Controller
                 'periode_selesai' => $validated['periode_selesai'] ?? null,
                 'pembimbing' => $validated['pembimbing'] ?? null,
                 'status' => $validated['status'],
-                'status_reason' => $validated['status'] === 'nonaktif' ? $validated['status_reason'] : null,
+                'status_reason' => $validated['status_reason'] ?? null, // Logic moved to Request validation but safe to request key here
                 'telepon' => $validated['telepon'] ?? null,
                 'alamat' => $validated['alamat'] ?? null,
             ]);

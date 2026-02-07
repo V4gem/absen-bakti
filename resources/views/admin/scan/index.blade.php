@@ -12,6 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <style>
         :root {
@@ -461,8 +462,10 @@
     <!-- Header -->
     <header class="header">
         <div class="logo">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo"
-                style="width: 44px; height: 44px; object-fit: contain;">
+            <div class="logo-icon">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo"
+                    style="width: 32px; height: 32px; object-fit: contain;">
+            </div>
             <h1>Bakti Komdigi</h1>
         </div>
         <div class="user-menu">
@@ -604,7 +607,31 @@
                 if (data.success) {
                     showModal(true, data);
                 } else {
-                    showModal(false, data);
+                    if (data.error_type === 'weekend_holiday') {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Absensi Ditutup',
+                            text: data.message,
+                            background: '#1e2760',
+                            color: '#ffffff',
+                            confirmButtonColor: '#c62229',
+                            confirmButtonText: 'OK',
+                            customClass: {
+                                popup: 'swal-custom-popup',
+                                title: 'swal-custom-title',
+                                content: 'swal-custom-content'
+                            }
+                        }).then(() => {
+                            // Resume scanning after alert closed
+                            setTimeout(() => {
+                                html5QrCode.resume();
+                                isScanning = true;
+                                updateStatus('ready', 'Kamera aktif. Arahkan ke QR Code...');
+                            }, 500);
+                        });
+                    } else {
+                        showModal(false, data);
+                    }
                 }
             } catch (error) {
                 console.error('Error:', error);

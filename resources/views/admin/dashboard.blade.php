@@ -44,7 +44,9 @@
         <div class="card animate-fade-in">
             <div class="card-header">
                 <h3 class="card-title">Kehadiran Hari Ini</h3>
-                <span style="font-size: 14px; color: var(--text-secondary);">{{ now()->format('d F Y') }}</span>
+                <span style="font-size: 14px; color: var(--text-secondary);">
+                    {{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd | D MMMM Y') }}
+                </span>
             </div>
             <div class="card-body">
                 <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; text-align: center;">

@@ -49,7 +49,10 @@
                 </button>
             </form>
 
-            @if($holiday)
+            @php
+                $isWeekend = \Carbon\Carbon::parse($date)->isWeekend();
+            @endphp
+            @if($holiday || ($isWeekend && $reportType === 'daily'))
                 <div
                     style="margin-bottom: 24px; padding: 16px 20px; background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); border: 1px solid #F59E0B; border-radius: 12px; display: flex; align-items: center; gap: 16px;">
                     <div
@@ -57,7 +60,9 @@
                         <i data-lucide="calendar-off" style="width: 24px; height: 24px; color: white;"></i>
                     </div>
                     <div>
-                        <h4 style="margin: 0 0 4px 0; color: #92400E; font-weight: 600;">Hari Libur: {{ $holiday->name }}</h4>
+                        <h4 style="margin: 0 0 4px 0; color: #92400E; font-weight: 600;">
+                            {{ $holiday ? 'Hari Libur: ' . $holiday->name : 'Hari Libur: Akhir Pekan' }}
+                        </h4>
                         <p style="margin: 0; color: #B45309; font-size: 14px;">
                             Tanggal ini adalah hari libur. Data absensi tidak tersedia atau dikosongkan.
                         </p>
@@ -164,9 +169,9 @@
                                         <span class="badge badge-success">Hadir</span>
                                     @elseif($intern->attendance_summary['izin'] > 0 || $intern->attendance_summary['sakit'] > 0)
                                         <span class="badge badge-info">Izin/Sakit</span>
-                                    @elseif($holiday && $reportType === 'daily')
+                                    @elseif(($holiday || \Carbon\Carbon::parse($date)->isWeekend()) && $reportType === 'daily')
                                         <span class="badge" style="background: #FEF3C7; color: #92400E;">
-                                            Libur: {{ $holiday->name }}
+                                            {{ $holiday ? 'Libur: ' . $holiday->name : 'Akhir Pekan' }}
                                         </span>
                                     @else
                                         <span class="badge badge-danger">Alpha</span>
