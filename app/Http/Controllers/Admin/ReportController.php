@@ -172,6 +172,6 @@ class ReportController extends Controller
                 )->count(),
         ];
 
-        return view('admin.reports.print', compact('interns', 'reportType', 'periodLabel', 'summary', 'divisi', 'holiday'));
+        return view('admin.reports.print', compact('interns', 'reportType', 'periodLabel', 'summary', 'divisi', 'holiday', 'date'));
     }
 }
