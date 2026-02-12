@@ -3,7 +3,7 @@
 @section('title', 'Kelola Hari Libur')
 
 @section('content')
-    <div class="card">
+    <div class="card animate-fade-in">
         <div class="card-header">
             <h3 class="card-title">Kelola Hari Libur</h3>
             <a href="{{ route('admin.holidays.create') }}" class="btn btn-primary">
@@ -12,12 +12,6 @@
             </a>
         </div>
         <div class="card-body">
-            @if(session('success'))
-                <div class="alert alert-success" style="margin-bottom: 20px;">
-                    {{ session('success') }}
-                </div>
-            @endif
-
             <div class="table-container">
                 <table>
                     <thead>
@@ -56,15 +50,14 @@
                                 </td>
                                 <td>
                                     <div style="display: flex; gap: 8px;">
-                                        <a href="{{ route('admin.holidays.edit', $holiday) }}" class="btn btn-outline"
-                                            style="padding: 6px 12px;">
+                                        <a href="{{ route('admin.holidays.edit', $holiday) }}" class="btn btn-outline btn-sm" title="Edit">
                                             <i data-lucide="edit-2" style="width: 14px; height: 14px;"></i>
                                         </a>
                                         <form action="{{ route('admin.holidays.destroy', $holiday) }}" method="POST"
                                             onsubmit="return confirm('Yakin ingin menghapus?')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-danger" style="padding: 6px 12px;">
+                                            <button type="submit" class="btn btn-danger btn-sm" title="Hapus">
                                                 <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
                                             </button>
                                         </form>
@@ -73,8 +66,14 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" style="text-align: center; color: var(--text-secondary); padding: 40px;">
-                                    Belum ada hari libur yang ditambahkan
+                                <td colspan="7">
+                                    <div class="empty-state">
+                                        <div class="empty-state-icon">
+                                            <i data-lucide="calendar-days"></i>
+                                        </div>
+                                        <div class="empty-state-text">Belum ada hari libur yang ditambahkan</div>
+                                        <div class="empty-state-sub">Klik "Tambah Libur" untuk mengatur hari libur</div>
+                                    </div>
                                 </td>
                             </tr>
                         @endforelse

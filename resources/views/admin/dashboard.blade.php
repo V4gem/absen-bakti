@@ -40,7 +40,7 @@
 
     <!-- Today's Attendance Summary -->
     <div
-        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 24px; margin-bottom: 32px;">
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 32px;">
         <div class="card animate-fade-in">
             <div class="card-header">
                 <h3 class="card-title">Kehadiran Hari Ini</h3>
@@ -87,15 +87,18 @@
                 <h3 class="card-title">Statistik Mingguan</h3>
             </div>
             <div class="card-body">
-                <div class="chart-container" style="height: 180px; overflow: hidden;">
+                <div class="chart-container">
                     @foreach($weeklyData as $day)
                         <div class="chart-bar-group">
-                            <div class="chart-bars" style="height: 140px; overflow: hidden;">
+                            <div class="chart-bars">
                                 <div class="chart-bar hadir"
-                                    style="height: {{ min(max(($day['hadir'] / max($stats['active_interns'], 1)) * 100, 5), 100) }}%; max-height: 100%;">
+                                    style="height: {{ $day['hadir'] > 0 ? min(max(($day['hadir'] / max($stats['active_interns'], 1)) * 100, 8), 100) : 2 }}%;">
                                 </div>
                                 <div class="chart-bar terlambat"
-                                    style="height: {{ min(max(($day['terlambat'] / max($stats['active_interns'], 1)) * 100, 5), 100) }}%; max-height: 100%;">
+                                    style="height: {{ $day['terlambat'] > 0 ? min(max(($day['terlambat'] / max($stats['active_interns'], 1)) * 100, 8), 100) : 2 }}%;">
+                                </div>
+                                <div class="chart-bar"
+                                    style="background: var(--danger); height: {{ $day['alpha'] > 0 ? min(max(($day['alpha'] / max($stats['active_interns'], 1)) * 100, 8), 100) : 2 }}%; border-radius: 4px 4px 0 0;">
                                 </div>
                             </div>
                             <span class="chart-label">{{ $day['date'] }}</span>
@@ -110,6 +113,10 @@
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <div style="width: 12px; height: 12px; background: var(--accent); border-radius: 3px;"></div>
                         <span style="font-size: 12px; color: var(--text-secondary);">Terlambat</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="width: 12px; height: 12px; background: var(--danger); border-radius: 3px;"></div>
+                        <span style="font-size: 12px; color: var(--text-secondary);">Alpha</span>
                     </div>
                 </div>
             </div>
@@ -220,8 +227,14 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" style="text-align: center; color: var(--text-secondary); padding: 40px;">
-                                    Belum ada data absensi hari ini
+                                <td colspan="6">
+                                    <div class="empty-state">
+                                        <div class="empty-state-icon">
+                                            <i data-lucide="scan-line"></i>
+                                        </div>
+                                        <div class="empty-state-text">Belum ada data absensi hari ini</div>
+                                        <div class="empty-state-sub">Data akan muncul setelah ada yang melakukan absensi</div>
+                                    </div>
                                 </td>
                             </tr>
                         @endforelse

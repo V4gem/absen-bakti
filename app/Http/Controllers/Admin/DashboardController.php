@@ -62,10 +62,21 @@ class DashboardController extends Controller
         $weeklyData = [];
         for ($i = 6; $i >= 0; $i--) {
             $date = now()->subDays($i);
+            $hadir = Attendance::whereDate('checked_at', $date)->where('type', 'masuk')->where('status', 'hadir')->count();
+            $terlambat = Attendance::whereDate('checked_at', $date)->where('type', 'masuk')->where('status', 'terlambat')->count();
+            $izin = LeaveRequest::whereDate('date', $date)->where('status', 'approved')->where('type', 'izin')->count();
+            $sakit = LeaveRequest::whereDate('date', $date)->where('status', 'approved')->where('type', 'sakit')->count();
+
+            $alpha = 0;
+            if ($attendanceService->isWorkingDay($date)) {
+                $alpha = max(0, $totalActive - $hadir - $terlambat - $izin - $sakit);
+            }
+
             $weeklyData[] = [
                 'date' => $date->format('D'),
-                'hadir' => Attendance::whereDate('checked_at', $date)->where('type', 'masuk')->where('status', 'hadir')->count(),
-                'terlambat' => Attendance::whereDate('checked_at', $date)->where('type', 'masuk')->where('status', 'terlambat')->count(),
+                'hadir' => $hadir,
+                'terlambat' => $terlambat,
+                'alpha' => $alpha,
             ];
         }
 
