@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Profil Saya - Bakti Komdigi</title>
+    <title>Profil Saya - BAKTI KOMDIGI</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -375,7 +375,7 @@
                 <img src="{{ asset('images/logo.png') }}" alt="Logo"
                     style="width: 36px; height: 36px; object-fit: contain; display: block;">
             </div>
-            <h1>Bakti Komdigi</h1>
+            <h1>BAKTI KOMDIGI</h1>
         </div>
         <div class="user-menu">
             <div class="user-dropdown-trigger" onclick="toggleDropdown()">

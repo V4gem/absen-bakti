@@ -531,7 +531,7 @@
                     <img src="{{ asset('images/logo.png') }}" alt="Logo"
                         style="width: 100%; height: 100%; object-fit: contain;">
                 </div>
-                <h1 class="brand-title">InternAbsen Bakti Komdigi</h1>
+                <h1 class="brand-title">InternAbsen BAKTI KOMDIGI</h1>
                 <p class="brand-subtitle">Sistem absensi modern berbasis QR Code untuk anak magang dan internship</p>
 
                 <div class="features-list">
@@ -580,7 +580,7 @@
                         <img src="{{ asset('images/logo.png') }}" alt="Logo"
                             style="width: 100%; height: 100%; object-fit: contain;">
                     </div>
-                    <h2>InternAbsen Bakti Komdigi</h2>
+                    <h2>InternAbsen BAKTI KOMDIGI</h2>
                 </div>
 
                 <div class="form-header">
@@ -632,7 +632,7 @@
                 </form>
 
                 <div class="form-footer">
-                    Powered by <span>Bakti Komdigi</span> © {{ date('Y') }}
+                    Powered by <span>BAKTI KOMDIGI</span> © {{ date('Y') }}
                 </div>
             </div>
         </div>

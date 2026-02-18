@@ -191,7 +191,9 @@
             <p>Divisi: {{ $divisi }}</p>
         @endif
         @php
-            $isWeekend = \Carbon\Carbon::parse($date)->isWeekend();
+        // Gunakan request('date') karena $date tidak terbaca dari controller
+        $tanggalCek = $date ?? request('date');
+        $isWeekend = \Carbon\Carbon::parse($tanggalCek)->isWeekend();
         @endphp
         @if(($holiday || $isWeekend) && $reportType === 'daily')
             <p style="margin-top: 10px; padding: 8px; background: #FEF3C7; color: #D97706; border-radius: 4px;">

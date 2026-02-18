@@ -488,7 +488,7 @@
                 <img src="{{ asset('images/logo.png') }}" alt="Logo"
                     style="width: 36px; height: 36px; object-fit: contain; display: block;">
             </div>
-            <h1>Bakti Komdigi</h1>
+            <h1>BAKTI KOMDIGI</h1>
         </div>
         <div class="user-menu">
             <div class="user-dropdown-trigger" onclick="toggleDropdown()">

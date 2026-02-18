@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Scan QR - Bakti Komdigi</title>
+    <title>Scan QR - BAKTI KOMDIGI</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -466,7 +466,7 @@
                 <img src="{{ asset('images/logo.png') }}" alt="Logo"
                     style="width: 32px; height: 32px; object-fit: contain;">
             </div>
-            <h1>Bakti Komdigi</h1>
+            <h1>BAKTI KOMDIGI</h1>
         </div>
         <div class="user-menu">
             <span class="user-name">{{ auth()->user()->display_name }}</span>

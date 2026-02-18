@@ -1363,8 +1363,15 @@
                     <img src="{{ asset('images/logo.png') }}" alt="Logo">
                 </div>
                 <div class="sidebar-brand">
+<<<<<<< Updated upstream
                     <h1>Bakti Komdigi</h1>
                     <span>Sistem Absensi Magang</span>
+=======
+                    <h1 style="margin: 0; font-size: 1.2rem; color: white; font-weight: bold;">BAKTI KOMDIGI</h1>
+                    <span
+                        style="font-size: 0.75rem; color: rgba(255,255,255,0.7); display: block; line-height: 1.3;">Sistem
+                        Absensi Magang</span>
+>>>>>>> Stashed changes
                 </div>
             </div>
         </div>
