@@ -1058,7 +1058,8 @@
         }
 
         /* ==================== CHARTS ==================== */
-        .chart-container {
+        /* PREVIOUS CODE */
+        /* .chart-container {
             height: 300px;
             display: flex;
             align-items: flex-end;
@@ -1075,6 +1076,24 @@
             justify-content: space-around;
             gap: 8px;
             padding: 8px 0;
+        } */
+
+        .chart-container {
+        height: 300px;
+        display: flex;
+        align-items: flex-end;
+
+        justify-content: space-between;
+
+        padding: 20px 5px; 
+
+        gap: 6px; 
+
+        background: linear-gradient(180deg, #f8fafc 0%, white 100%);
+        border-radius: var(--radius-md);
+
+        width: 100%; 
+        box-sizing: border-box;
         }
 
         .chart-bar-group {
@@ -1363,15 +1382,10 @@
                     <img src="{{ asset('images/logo.png') }}" alt="Logo">
                 </div>
                 <div class="sidebar-brand">
-<<<<<<< Updated upstream
-                    <h1>Bakti Komdigi</h1>
-                    <span>Sistem Absensi Magang</span>
-=======
                     <h1 style="margin: 0; font-size: 1.2rem; color: white; font-weight: bold;">BAKTI KOMDIGI</h1>
                     <span
                         style="font-size: 0.75rem; color: rgba(255,255,255,0.7); display: block; line-height: 1.3;">Sistem
                         Absensi Magang</span>
->>>>>>> Stashed changes
                 </div>
             </div>
         </div>

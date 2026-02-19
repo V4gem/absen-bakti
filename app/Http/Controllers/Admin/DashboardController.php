@@ -59,9 +59,38 @@ class DashboardController extends Controller
             ->take(10)
             ->get();
 
+            // PREVIOUS CODE
+        // $weeklyData = [];
+        // for ($i = 6; $i >= 0; $i--) {
+        //     $date = now()->subDays($i);
+        //     $hadir = Attendance::whereDate('checked_at', $date)->where('type', 'masuk')->where('status', 'hadir')->count();
+        //     $terlambat = Attendance::whereDate('checked_at', $date)->where('type', 'masuk')->where('status', 'terlambat')->count();
+        //     $izin = LeaveRequest::whereDate('date', $date)->where('status', 'approved')->where('type', 'izin')->count();
+        //     $sakit = LeaveRequest::whereDate('date', $date)->where('status', 'approved')->where('type', 'sakit')->count();
+
+        //     $alpha = 0;
+        //     if ($attendanceService->isWorkingDay($date)) {
+        //         $alpha = max(0, $totalActive - $hadir - $terlambat - $izin - $sakit);
+        //     }
+
+        //     $currentDate = $date->format('D');
+        //     $weeklyData[] = [
+        //         'date' => $currentDate,
+        //         'day_name' => $date->format('D'),
+        //         'hadir' => $hadir,
+        //         'terlambat' => $terlambat,
+        //         'alpha' => $alpha,
+        //     ];
+        // }
+
         $weeklyData = [];
-        for ($i = 6; $i >= 0; $i--) {
-            $date = now()->subDays($i);
+        
+        $startDate = now()->startOfWeek(); 
+
+        for ($i = 0; $i < 7; $i++) {
+            
+            $date = $startDate->copy()->addDays($i);
+
             $hadir = Attendance::whereDate('checked_at', $date)->where('type', 'masuk')->where('status', 'hadir')->count();
             $terlambat = Attendance::whereDate('checked_at', $date)->where('type', 'masuk')->where('status', 'terlambat')->count();
             $izin = LeaveRequest::whereDate('date', $date)->where('status', 'approved')->where('type', 'izin')->count();
@@ -71,14 +100,22 @@ class DashboardController extends Controller
             if ($attendanceService->isWorkingDay($date)) {
                 $alpha = max(0, $totalActive - $hadir - $terlambat - $izin - $sakit);
             }
+            
+            if ($date->isFuture()) {
+                $alpha = 0;
+            }
 
+            $currentDate = $date->format('D');
+            
             $weeklyData[] = [
-                'date' => $date->format('D'),
+                'date' => $currentDate,
+                'day_name' => $date->format('D'),
                 'hadir' => $hadir,
                 'terlambat' => $terlambat,
                 'alpha' => $alpha,
             ];
         }
+
 
         // Pending leave requests for notification
         $pendingLeaveRequests = LeaveRequest::pending()
